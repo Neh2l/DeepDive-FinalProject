@@ -567,62 +567,49 @@ Main UI/UX principles include:
 
 ```text
 DeepDive-FinalProject
-
 │
-
-├── E-commerce
-
+├── front                    React + Vite frontend
 │   ├── src
-
-│   │   ├── components
-
-│   │   ├── pages
-
-│   │   ├── redux
-
 │   │   ├── Apis
-
-│   │   ├── context
-
+│   │   ├── Common
+│   │   ├── Layout
 │   │   ├── assets
-
+│   │   ├── components
+│   │   ├── context
+│   │   ├── hooks
+│   │   ├── pages
+│   │   ├── redux
 │   │   └── ...
-
-│   │
-
-│   └── package.json
-
+│   ├── public
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   └── vercel.json
 │
-
-├── finalProject_Team5
-
+├── back                     Node.js + Express backend
 │   ├── src
-
+│   │   ├── config
 │   │   ├── controllers
-
+│   │   ├── middlewares
 │   │   ├── models
-
 │   │   ├── routes
-
-│   │   ├── middleware
-
+│   │   ├── utils
 │   │   ├── validations
-
-│   │   └── ...
-
-│   │
-
-│   └── package.json
-
+│   │   ├── app.js
+│   │   ├── seeder.js
+│   │   └── server.js
+│   ├── postman
+│   ├── package.json
+│   └── vercel.json
 │
-
-├── cover
-
-│   └── cover.jpeg
-
+├── docs
+│   ├── README.md
+│   └── cover
+│       ├── cover.jpeg
+│       └── video cover.png
 │
-
-└── README.md
+└── .github
+    └── workflows
 ```
 
 ---
@@ -644,7 +631,7 @@ cd DeepDive-FinalProject
 ## Frontend Setup
 
 ```bash
-cd E-commerce
+cd front
 ```
 
 ```bash
@@ -670,7 +657,7 @@ cd DeepDive-FinalProject
 ```
 
 ```bash
-cd finalProject_Team5
+cd back
 ```
 
 Install dependencies:
