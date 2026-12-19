@@ -153,10 +153,6 @@ function Profile() {
   return (
     <main className="min-h-screen bg-[#f5f5f3] text-gray-900 dark:bg-[#101010] dark:text-white">
 
-      {/* =====================================================
-          PROFILE HEADER
-      ===================================================== */}
-
       <section className="border-b border-[#dededb] bg-white dark:border-[#292929] dark:bg-[#111111]">
         <div className="mx-auto max-w-[1500px] px-5 py-9 sm:px-7 lg:px-10">
 
@@ -237,18 +233,10 @@ function Profile() {
       </section>
 
 
-      {/* =====================================================
-          CONTENT
-      ===================================================== */}
-
       <section className="mx-auto max-w-[1500px] px-5 py-8 sm:px-7 lg:px-10 lg:py-10">
 
         <div className="grid gap-8 lg:grid-cols-[250px_minmax(0,1fr)]">
 
-
-          {/* =================================================
-              SIDEBAR
-          ================================================= */}
 
           <aside className="h-fit border border-[#dededb] bg-white dark:border-[#292929] dark:bg-[#151515] lg:sticky lg:top-24">
 
@@ -279,8 +267,6 @@ function Profile() {
 
             <nav className="p-3">
 
-              {/* ACCOUNT OVERVIEW */}
-
               <button
                 type="button"
                 className="mb-1 flex w-full items-center justify-between bg-[#fff8d6] px-3 py-3 text-sm font-bold text-gray-950 dark:bg-[#302d13] dark:text-white"
@@ -305,8 +291,6 @@ function Profile() {
 
               </button>
 
-
-              {/* MY ORDERS */}
 
               <button
                 type="button"
@@ -333,8 +317,6 @@ function Profile() {
 
               </button>
 
-
-              {/* WISHLIST */}
 
               <button
                 type="button"
@@ -379,12 +361,8 @@ function Profile() {
               </button>
 
 
-              {/* SPACER */}
-
               <div className="h-28" />
 
-
-              {/* ACCOUNT STATUS */}
 
               <div className="mx-1 mb-3 border border-gray-100 bg-[#fafafa] p-3.5 dark:border-[#292929] dark:bg-[#181818]">
 
@@ -414,8 +392,6 @@ function Profile() {
               <div className="my-2 border-t border-gray-100 dark:border-[#292929]" />
 
 
-              {/* SIGN OUT */}
-
               <button
                 type="button"
                 onClick={handleLogout}
@@ -438,20 +414,10 @@ function Profile() {
           </aside>
 
 
-          {/* =================================================
-              MAIN
-          ================================================= */}
-
           <div className="min-w-0 space-y-8">
 
 
-            {/* =================================================
-                STATS
-            ================================================= */}
-
             <div className="grid gap-px border border-[#dededb] bg-[#dededb] sm:grid-cols-2 xl:grid-cols-4 dark:border-[#292929] dark:bg-[#292929]">
-
-              {/* ORDERS */}
 
               <button
                 type="button"
@@ -482,8 +448,6 @@ function Profile() {
 
               </button>
 
-
-              {/* WISHLIST */}
 
               <button
                 type="button"
@@ -530,8 +494,6 @@ function Profile() {
               </button>
 
 
-              {/* CART */}
-
               <button
                 type="button"
                 onClick={() => navigate("/cart")}
@@ -562,8 +524,6 @@ function Profile() {
               </button>
 
 
-              {/* MEMBER */}
-
               <div className="bg-white p-5 dark:bg-[#151515]">
 
                 <div className="flex items-start justify-between">
@@ -590,10 +550,6 @@ function Profile() {
 
             </div>
 
-
-            {/* =================================================
-                PERSONAL INFORMATION
-            ================================================= */}
 
             <section className="border border-[#dededb] bg-white dark:border-[#292929] dark:bg-[#151515]">
 
@@ -661,10 +617,6 @@ function Profile() {
             </section>
 
 
-            {/* =================================================
-                SHOPPING CENTER
-            ================================================= */}
-
             <section>
 
               <div className="mb-5">
@@ -685,8 +637,6 @@ function Profile() {
 
 
               <div className="grid gap-px border border-[#dededb] bg-[#dededb] md:grid-cols-3 dark:border-[#292929] dark:bg-[#292929]">
-
-                {/* ORDERS */}
 
                 <button
                   type="button"
@@ -717,8 +667,6 @@ function Profile() {
 
                 </button>
 
-
-                {/* WISHLIST */}
 
                 <button
                   type="button"
@@ -763,8 +711,6 @@ function Profile() {
                 </button>
 
 
-                {/* SHOPPING */}
-
                 <button
                   type="button"
                   onClick={() => navigate("/products")}
@@ -798,10 +744,6 @@ function Profile() {
 
             </section>
 
-
-            {/* =================================================
-                TRUST
-            ================================================= */}
 
             <section className="relative overflow-hidden bg-[#111111] p-6 text-white sm:p-7">
 
@@ -885,10 +827,6 @@ function Profile() {
             </section>
 
 
-            {/* =================================================
-                MOBILE LOGOUT
-            ================================================= */}
-
             <button
               type="button"
               onClick={handleLogout}
@@ -905,10 +843,6 @@ function Profile() {
       </section>
 
 
-      {/* =====================================================
-          EDIT PROFILE MODAL
-      ===================================================== */}
-
       {isEditOpen && (
 
         <div
@@ -921,8 +855,6 @@ function Profile() {
         >
 
           <div className="w-full max-w-lg overflow-hidden border border-gray-200 bg-white shadow-2xl dark:border-[#292929] dark:bg-[#1a1a1a]">
-
-            {/* MODAL HEADER */}
 
             <div className="flex items-center justify-between border-b border-gray-100 px-6 py-5 sm:px-7 dark:border-[#2a2a2a]">
 
@@ -965,14 +897,10 @@ function Profile() {
             </div>
 
 
-            {/* FORM */}
-
             <form
               onSubmit={handleSaveChanges}
               className="p-6 sm:p-7"
             >
-
-              {/* AVATAR */}
 
               <div className="mb-7 flex items-center gap-4 border border-gray-100 bg-[#fafafa] p-4 dark:border-[#292929] dark:bg-[#171717]">
 
@@ -994,8 +922,6 @@ function Profile() {
 
               </div>
 
-
-              {/* NAME */}
 
               <div className="mb-5">
 
@@ -1029,8 +955,6 @@ function Profile() {
               </div>
 
 
-              {/* EMAIL */}
-
               <div className="mb-7">
 
                 <label
@@ -1062,8 +986,6 @@ function Profile() {
 
               </div>
 
-
-              {/* BUTTONS */}
 
               <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
 

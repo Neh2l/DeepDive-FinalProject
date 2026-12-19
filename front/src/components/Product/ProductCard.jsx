@@ -29,10 +29,6 @@ function ProductCard({ product, index = 0 }) {
   const isLoggedIn = useSelector((state) => state.auth.isLoggedIn);
   const wishlistItems = useSelector((state) => state.wishlist.items);
 
-  // ========================================
-  // PRODUCT DATA
-  // ========================================
-
   const productId = product._id || product.id;
 
   const productImage =
@@ -49,17 +45,9 @@ function ProductCard({ product, index = 0 }) {
     thumbnail: productImage,
   };
 
-  // ========================================
-  // WISHLIST
-  // ========================================
-
   const isWishlisted = wishlistItems.some(
     (item) => (item._id || item.id) === productId,
   );
-
-  // ========================================
-  // DISCOUNT
-  // ========================================
 
   const isBestSeller = index < 3;
 
@@ -72,18 +60,10 @@ function ProductCard({ product, index = 0 }) {
       ? product.price / (1 - discount / 100)
       : null;
 
-  // ========================================
-  // LOGIN MODAL
-  // ========================================
-
   const openLoginModal = (action) => {
     setLoginAction(action);
     setShowLoginModal(true);
   };
-
-  // ========================================
-  // ADD TO CART
-  // ========================================
 
   const handleAddToCart = (e) => {
     e.preventDefault();
@@ -105,10 +85,6 @@ function ProductCard({ product, index = 0 }) {
       description: `${product.title} has been added to your cart.`,
     });
   };
-
-  // ========================================
-  // WISHLIST
-  // ========================================
 
   const handleWishlist = (e) => {
     e.preventDefault();
@@ -146,10 +122,6 @@ function ProductCard({ product, index = 0 }) {
         "
       >
 
-        {/* =====================================================
-            IMAGE
-        ====================================================== */}
-
         <div
           className="
             relative
@@ -160,8 +132,6 @@ function ProductCard({ product, index = 0 }) {
           "
         >
 
-          {/* IMAGE BACKGROUND */}
-
           <div
             className="
               pointer-events-none
@@ -171,8 +141,6 @@ function ProductCard({ product, index = 0 }) {
               dark:bg-[#222]
             "
           />
-
-          {/* PRODUCT IMAGE */}
 
           <Link
             to={`/products/${productId}`}
@@ -201,10 +169,6 @@ function ProductCard({ product, index = 0 }) {
               "
             />
           </Link>
-
-          {/* =================================================
-              TOP LEFT BADGES
-          ================================================== */}
 
           <div
             className="
@@ -264,10 +228,6 @@ function ProductCard({ product, index = 0 }) {
 
           </div>
 
-          {/* =================================================
-              WISHLIST
-          ================================================== */}
-
           <button
             type="button"
             onClick={handleWishlist}
@@ -306,10 +266,6 @@ function ProductCard({ product, index = 0 }) {
             />
           </button>
 
-          {/* =================================================
-              QUICK VIEW
-          ================================================== */}
-
           <Link
             to={`/products/${productId}`}
             className="
@@ -344,13 +300,7 @@ function ProductCard({ product, index = 0 }) {
 
         </div>
 
-        {/* =====================================================
-            PRODUCT INFORMATION
-        ====================================================== */}
-
         <div className="px-1 pb-5 pt-4">
-
-          {/* CATEGORY */}
 
           <p
             className="
@@ -366,8 +316,6 @@ function ProductCard({ product, index = 0 }) {
           >
             {product.category || "Featured"}
           </p>
-
-          {/* TITLE */}
 
           <Link to={`/products/${productId}`}>
             <h3
@@ -388,10 +336,6 @@ function ProductCard({ product, index = 0 }) {
               {product.title}
             </h3>
           </Link>
-
-          {/* =================================================
-              RATING
-          ================================================== */}
 
           <div className="mt-2.5 flex items-center gap-2">
 
@@ -429,10 +373,6 @@ function ProductCard({ product, index = 0 }) {
 
           </div>
 
-          {/* =================================================
-              PRICE
-          ================================================== */}
-
           <div className="mt-3 flex items-baseline gap-2">
 
             <span
@@ -461,10 +401,6 @@ function ProductCard({ product, index = 0 }) {
             )}
 
           </div>
-
-          {/* =================================================
-              DELIVERY
-          ================================================== */}
 
           <div
             className="
@@ -507,10 +443,6 @@ function ProductCard({ product, index = 0 }) {
             </span>
 
           </div>
-
-          {/* =================================================
-              ADD TO CART
-          ================================================== */}
 
           <button
             type="button"
@@ -566,10 +498,6 @@ function ProductCard({ product, index = 0 }) {
         </div>
 
       </article>
-
-      {/* =====================================================
-          LOGIN REQUIRED MODAL
-      ====================================================== */}
 
       <LoginRequiredModal
         isOpen={showLoginModal}

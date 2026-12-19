@@ -31,8 +31,6 @@ function CartSummary() {
   return (
     <div className="border border-[#deded9] bg-white dark:border-[#292929] dark:bg-[#181818]">
 
-      {/* HEADER */}
-
       <div className="border-b border-[#deded9] px-7 py-7 sm:px-8 sm:py-8 dark:border-[#292929]">
         <p className="text-[9px] font-black uppercase tracking-[0.28em] text-gray-400">
           Shoply
@@ -42,8 +40,6 @@ function CartSummary() {
           Order Summary
         </h2>
       </div>
-
-      {/* FREE DELIVERY */}
 
       <div className="border-b border-[#deded9] bg-[#fffdf2] px-7 py-7 dark:border-[#292929] dark:bg-[#211f00] sm:px-8">
         <div className="flex items-start gap-4">
@@ -77,8 +73,6 @@ function CartSummary() {
           </div>
         </div>
 
-        {/* PROGRESS */}
-
         <div className="mt-6 h-1.5 overflow-hidden bg-gray-200 dark:bg-[#3a3a3a]">
           <div
             className={
@@ -96,13 +90,9 @@ function CartSummary() {
         </div>
       </div>
 
-      {/* PRICE DETAILS */}
-
       <div className="px-7 py-8 sm:px-8 sm:py-9">
 
         <div className="space-y-5">
-
-          {/* SUBTOTAL */}
 
           <div className="flex items-center justify-between gap-5 text-sm">
             <span className="text-gray-500 dark:text-gray-400">
@@ -113,8 +103,6 @@ function CartSummary() {
               ${subtotal.toFixed(2)}
             </span>
           </div>
-
-          {/* DELIVERY */}
 
           <div className="flex items-center justify-between gap-5 text-sm">
             <span className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
@@ -133,8 +121,6 @@ function CartSummary() {
             )}
           </div>
 
-          {/* DISCOUNT */}
-
           <div className="flex items-center justify-between gap-5 text-sm">
             <span className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
               <FiTag size={14} />
@@ -148,11 +134,7 @@ function CartSummary() {
 
         </div>
 
-        {/* DIVIDER */}
-
         <div className="my-7 h-px bg-[#deded9] dark:bg-[#292929]" />
-
-        {/* TOTAL */}
 
         <div className="flex items-end justify-between gap-5">
 
@@ -172,8 +154,6 @@ function CartSummary() {
 
         </div>
 
-        {/* CHECKOUT */}
-
         <Link
           to="/checkout"
           className="group mt-8 flex min-h-14 w-full items-center justify-center gap-3 bg-[#ffd600] px-5 py-4 text-[10px] font-black uppercase tracking-[0.14em] text-black transition-all duration-300 hover:bg-[#f3ca00]"
@@ -185,8 +165,6 @@ function CartSummary() {
             className="transition-transform duration-300 group-hover:translate-x-1"
           />
         </Link>
-
-        {/* TRUST */}
 
         <div className="mt-6 grid grid-cols-2 gap-3">
 

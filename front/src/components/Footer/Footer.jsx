@@ -38,10 +38,6 @@ function Footer() {
 
   const location = useLocation();
 
-  // =========================================================
-  // FETCH FOOTER SETTINGS
-  // =========================================================
-
   useEffect(() => {
     const fetchFooterSettings = async () => {
       try {
@@ -55,10 +51,6 @@ function Footer() {
 
     fetchFooterSettings();
   }, []);
-
-  // =========================================================
-  // SCROLL TO TOP
-  // =========================================================
 
   useEffect(() => {
     window.scrollTo({
@@ -79,10 +71,6 @@ function Footer() {
         dark:text-white
       "
     >
-
-      {/* =====================================================
-          SERVICE STRIP
-      ====================================================== */}
 
       <div
         className="
@@ -128,10 +116,6 @@ function Footer() {
         </div>
       </div>
 
-      {/* =====================================================
-          MAIN FOOTER
-      ====================================================== */}
-
       <div
         className="
           mx-auto
@@ -143,10 +127,6 @@ function Footer() {
           lg:py-20
         "
       >
-
-        {/* ===================================================
-            BRAND INTRO
-        ==================================================== */}
 
         <div
           className="
@@ -160,8 +140,6 @@ function Footer() {
             lg:items-end
           "
         >
-
-          {/* BRAND */}
 
           <div>
 
@@ -220,8 +198,6 @@ function Footer() {
 
           </div>
 
-          {/* NEWSLETTER */}
-
         <div>
   <p
     className="
@@ -252,10 +228,6 @@ function Footer() {
 
         </div>
 
-        {/* ===================================================
-            LINKS
-        ==================================================== */}
-
         <div
           className="
             grid
@@ -268,8 +240,6 @@ function Footer() {
             lg:grid-cols-[1fr_1.5fr_1fr_1fr]
           "
         >
-
-          {/* SHOP */}
 
           <FooterColumn title="Shop">
 
@@ -289,8 +259,6 @@ function Footer() {
             ))}
 
           </FooterColumn>
-
-          {/* HELP */}
 
           <FooterColumn title="Help & information">
 
@@ -312,8 +280,6 @@ function Footer() {
 
           </FooterColumn>
 
-          {/* CONTACT */}
-
           <FooterColumn title="Contact">
 
             <ContactRow
@@ -332,8 +298,6 @@ function Footer() {
             />
 
           </FooterColumn>
-
-          {/* FOLLOW */}
 
           <FooterColumn title="Follow us">
 
@@ -382,10 +346,6 @@ function Footer() {
 
         </div>
 
-        {/* ===================================================
-            BOTTOM
-        ==================================================== */}
-
         <div
           className="
             flex
@@ -398,8 +358,6 @@ function Footer() {
           "
         >
 
-          {/* COPYRIGHT */}
-
           <p
             className="
               text-[9px]
@@ -411,8 +369,6 @@ function Footer() {
           >
             © 2026 Shoply. All rights reserved.
           </p>
-
-          {/* PAYMENT */}
 
           <div
             className="
@@ -448,10 +404,6 @@ function Footer() {
 }
 
 
-/* =========================================================
-   FOOTER COLUMN
-========================================================= */
-
 function FooterColumn({ title, children }) {
   return (
     <div>
@@ -478,10 +430,6 @@ function FooterColumn({ title, children }) {
   );
 }
 
-
-/* =========================================================
-   FOOTER LINK
-========================================================= */
 
 function FooterLink({ to, children }) {
   return (
@@ -521,10 +469,6 @@ function FooterLink({ to, children }) {
 }
 
 
-/* =========================================================
-   SOCIAL
-========================================================= */
-
 function Social({ icon, label, href }) {
   return (
     <a
@@ -555,10 +499,6 @@ function Social({ icon, label, href }) {
   );
 }
 
-
-/* =========================================================
-   CONTACT ROW
-========================================================= */
 
 function ContactRow({ icon, text }) {
   return (
@@ -591,10 +531,6 @@ function ContactRow({ icon, text }) {
   );
 }
 
-
-/* =========================================================
-   SERVICE ITEM
-========================================================= */
 
 function ServiceItem({ icon, title, text }) {
   return (

@@ -51,7 +51,6 @@ function PromoCard({ promo }) {
         lg:h-[580px]
       "
     >
-      {/* VIDEO */}
       <video
         ref={videoRef}
         src={promo.video}
@@ -77,7 +76,6 @@ function PromoCard({ promo }) {
         "
       />
 
-      {/* SOFT OVERLAY */}
       <div
         className="
           absolute
@@ -91,7 +89,6 @@ function PromoCard({ promo }) {
         "
       />
 
-      {/* CINEMATIC GRADIENT */}
       <div
         className="
           pointer-events-none
@@ -104,7 +101,6 @@ function PromoCard({ promo }) {
         "
       />
 
-      {/* TOP INFORMATION */}
       <div
         className="
           absolute
@@ -147,7 +143,6 @@ function PromoCard({ promo }) {
         </span>
       </div>
 
-      {/* CONTENT */}
       <div
         className="
           absolute
@@ -161,7 +156,6 @@ function PromoCard({ promo }) {
           lg:p-8
         "
       >
-        {/* TITLE */}
         <h3
           className="
             max-w-[330px]
@@ -178,7 +172,6 @@ function PromoCard({ promo }) {
           {promo.title}
         </h3>
 
-        {/* CTA */}
         <Link
           to="/products"
           className="
@@ -225,7 +218,6 @@ function PromoCard({ promo }) {
         </Link>
       </div>
 
-      {/* PREMIUM FRAME */}
       <div
         className="
           pointer-events-none
@@ -242,7 +234,6 @@ function PromoCard({ promo }) {
         "
       />
 
-      {/* LIGHT SWEEP */}
       <div
         className="
           pointer-events-none
@@ -285,7 +276,6 @@ function PromoMosaic() {
         dark:bg-[#111111]
       "
     >
-      {/* HEADER */}
       <div
         className="
           mx-auto
@@ -304,7 +294,6 @@ function PromoMosaic() {
       >
         <div className="flex items-end justify-between">
           <div>
-            {/* SMALL LABEL */}
             <p
               className="
                 mb-4
@@ -320,7 +309,6 @@ function PromoMosaic() {
               SHOPLY / CURATED
             </p>
 
-            {/* MAIN TITLE */}
             <h2
               className="
                 max-w-[680px]
@@ -343,7 +331,6 @@ function PromoMosaic() {
             </h2>
           </div>
 
-          {/* VIEW ALL */}
           <Link
             to="/products"
             className="
@@ -382,7 +369,6 @@ function PromoMosaic() {
         </div>
       </div>
 
-      {/* THREE PROMO VIDEOS */}
       <div
         className="
           mx-auto

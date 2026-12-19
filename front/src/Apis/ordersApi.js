@@ -1,9 +1,5 @@
 import axiosInstance from "./axiosInstance";
 
-/* =========================================================
-   CREATE ORDER - BUYER
-========================================================= */
-
 export const createOrder = async (orderData) => {
   const response = await axiosInstance.post(
     "/orders",
@@ -14,10 +10,6 @@ export const createOrder = async (orderData) => {
 };
 
 
-/* =========================================================
-   GET MY ORDERS - BUYER
-========================================================= */
-
 export const getMyOrders = async () => {
   const response = await axiosInstance.get(
     "/orders/my-orders"
@@ -26,10 +18,6 @@ export const getMyOrders = async () => {
   return response.data;
 };
 
-
-/* =========================================================
-   GET ORDER BY ID - BUYER
-========================================================= */
 
 export const getOrderById = async (id) => {
   const response = await axiosInstance.get(
@@ -40,10 +28,6 @@ export const getOrderById = async (id) => {
 };
 
 
-/* =========================================================
-   CANCEL ORDER - BUYER
-========================================================= */
-
 export const cancelOrder = async (id) => {
   const response = await axiosInstance.patch(
     `/orders/${id}/cancel`
@@ -52,10 +36,6 @@ export const cancelOrder = async (id) => {
   return response.data;
 };
 
-
-/* =========================================================
-   GET ALL ORDERS - ADMIN
-========================================================= */
 
 export const getAllOrders = async (params = {}) => {
   const response = await axiosInstance.get(
@@ -68,10 +48,6 @@ export const getAllOrders = async (params = {}) => {
   return response.data;
 };
 
-
-/* =========================================================
-   UPDATE ORDER STATUS - ADMIN
-========================================================= */
 
 export const updateOrderStatus = async (
   orderId,

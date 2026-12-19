@@ -87,9 +87,6 @@ function About() {
   return (
     <main className="overflow-hidden bg-white text-gray-950 dark:bg-[#111111] dark:text-white">
 
-      {/* =====================================================
-          HERO
-      ===================================================== */}
       <section className="relative overflow-hidden bg-[#111111] text-white">
 
         <div className="absolute inset-0 opacity-[0.045]">
@@ -109,7 +106,6 @@ function About() {
 
           <div className="grid items-end gap-16 lg:grid-cols-[1.15fr_.85fr]">
 
-            {/* LEFT */}
             <div className="max-w-4xl">
 
               <div className="mb-8 flex items-center gap-3">
@@ -167,7 +163,6 @@ function About() {
 
             </div>
 
-            {/* RIGHT EDITORIAL PANEL */}
             <div className="border-l border-white/10 pl-7 lg:pl-10">
 
               <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-gray-500">
@@ -225,9 +220,6 @@ function About() {
         </div>
       </section>
 
-      {/* =====================================================
-          STATS
-      ===================================================== */}
       <section className="border-b border-[#dededb] bg-white dark:border-[#292929] dark:bg-[#111111]">
 
         <div className="mx-auto grid max-w-[1500px] grid-cols-1 sm:grid-cols-3">
@@ -254,16 +246,12 @@ function About() {
         </div>
       </section>
 
-      {/* =====================================================
-          OUR STORY
-      ===================================================== */}
       <section className="bg-[#f3f3f1] py-24 dark:bg-[#171717] sm:py-28">
 
         <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
 
           <div className="grid items-start gap-16 lg:grid-cols-[1fr_.9fr]">
 
-            {/* TEXT */}
             <div>
 
               <div className="flex items-center gap-3">
@@ -330,7 +318,6 @@ function About() {
 
             </div>
 
-            {/* MINDSET PANEL */}
             <div className="bg-[#111111] text-white">
 
               <div className="border-b border-white/10 px-7 py-6 sm:px-9">
@@ -409,9 +396,6 @@ function About() {
         </div>
       </section>
 
-      {/* =====================================================
-          WHY SHOPLY
-      ===================================================== */}
       <section className="bg-white py-24 dark:bg-[#111111] sm:py-28">
 
         <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
@@ -493,9 +477,6 @@ function About() {
         </div>
       </section>
 
-      {/* =====================================================
-          TEAM
-      ===================================================== */}
       <section
         id="team"
         className="bg-[#f3f3f1] py-24 dark:bg-[#171717] sm:py-28"
@@ -539,7 +520,6 @@ function About() {
                   className="group bg-white p-4 dark:bg-[#1a1a1a] sm:p-5"
                 >
 
-                  {/* IMAGE */}
                   <div className="relative h-[320px] overflow-hidden bg-gray-200 dark:bg-[#222]">
 
                     <img
@@ -568,7 +548,6 @@ function About() {
 
                   </div>
 
-                  {/* INFO */}
                   <div className="px-1 pb-2 pt-6">
 
                     <h3 className="text-[19px] font-semibold tracking-[-0.025em] text-gray-950 dark:text-white">
@@ -602,9 +581,6 @@ function About() {
         </div>
       </section>
 
-      {/* =====================================================
-          FINAL CTA
-      ===================================================== */}
       <section className="bg-white px-5 py-20 dark:bg-[#111111] sm:px-8 sm:py-24">
 
         <div className="mx-auto max-w-[1500px] border-t border-[#dededb] pt-16 dark:border-[#292929]">

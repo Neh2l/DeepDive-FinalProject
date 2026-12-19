@@ -81,10 +81,6 @@ function Orders() {
     <main className="min-h-screen bg-[#f5f5f3] text-[#111] transition-colors duration-300 dark:bg-[#111] dark:text-white">
       <div className="mx-auto max-w-[1500px] px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
 
-        {/* =========================
-            HEADER
-        ========================= */}
-
         <div className="mb-9 border-b border-[#deded9] pb-8 dark:border-[#292929]">
           <Link
             to="/"
@@ -137,10 +133,6 @@ function Orders() {
           </div>
         </div>
 
-        {/* =========================
-            FILTERS
-        ========================= */}
-
         <div className="mb-8 overflow-x-auto">
           <div className="flex min-w-max border border-[#deded9] bg-white dark:border-[#292929] dark:bg-[#181818]">
             {filters.map((filter) => (
@@ -174,10 +166,6 @@ function Orders() {
           </div>
         </div>
 
-        {/* =========================
-            LOADING
-        ========================= */}
-
         {loading ? (
           <div className="border border-[#deded9] bg-white px-6 py-16 text-center dark:border-[#292929] dark:bg-[#181818]">
             <div className="mx-auto h-9 w-9 animate-spin border-[3px] border-[#deded9] border-t-black dark:border-[#333] dark:border-t-white" />
@@ -187,10 +175,6 @@ function Orders() {
             </p>
           </div>
         ) : error ? (
-          /* =========================
-             ERROR
-          ========================= */
-
           <div className="border border-red-200 bg-red-50 px-7 py-14 text-center dark:border-red-900/40 dark:bg-red-950/20">
             <div className="mx-auto flex h-16 w-16 items-center justify-center border border-red-200 bg-red-100 text-red-500 dark:border-red-900/40 dark:bg-red-950/40 dark:text-red-400">
               <FiPackage size={27} />
@@ -209,10 +193,6 @@ function Orders() {
             </p>
           </div>
         ) : filteredOrders.length > 0 ? (
-          /* =========================
-             ORDERS
-          ========================= */
-
           <div className="space-y-6">
             {filteredOrders.map((order) => (
               <OrderCard
@@ -222,10 +202,6 @@ function Orders() {
             ))}
           </div>
         ) : (
-          /* =========================
-             EMPTY
-          ========================= */
-
           <div className="border border-[#deded9] bg-white px-7 py-16 text-center dark:border-[#292929] dark:bg-[#181818]">
             <div className="mx-auto flex h-16 w-16 items-center justify-center border border-[#deded9] bg-[#f7f7f5] text-gray-400 dark:border-[#333] dark:bg-[#222] dark:text-gray-500">
               <FiShoppingBag size={27} />
@@ -318,10 +294,6 @@ function OrderCard({ order }) {
   return (
     <article className="border border-[#deded9] bg-white dark:border-[#292929] dark:bg-[#181818]">
 
-      {/* =========================
-          TOP
-      ========================= */}
-
       <div className="flex flex-col gap-5 border-b border-[#deded9] px-7 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-9 sm:py-8 dark:border-[#292929]">
         <div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -351,16 +323,9 @@ function OrderCard({ order }) {
         </span>
       </div>
 
-      {/* =========================
-          PRODUCTS
-      ========================= */}
-
       <div className="px-7 py-7 sm:px-9 sm:py-8">
         <div className="flex flex-wrap gap-3">
           {firstItems.map((item, index) => {
-
-            // Image comes from:
-            // item.product.images[0].url
 
             const productImage =
               item.product?.images?.[0]?.url ||
@@ -396,10 +361,6 @@ function OrderCard({ order }) {
             </div>
           )}
         </div>
-
-        {/* =========================
-            ORDER INFO
-        ========================= */}
 
         <div className="mt-8 grid gap-6 border-t border-[#deded9] pt-7 sm:grid-cols-3 dark:border-[#292929]">
 
@@ -442,10 +403,6 @@ function OrderCard({ order }) {
             </p>
           </div>
         </div>
-
-        {/* =========================
-            VIEW ORDER
-        ========================= */}
 
       <Link
   to={`/orders/${order._id}`}

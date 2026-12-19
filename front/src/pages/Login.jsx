@@ -35,10 +35,6 @@ function Login() {
   const [rememberMe, setRememberMe] = useState(false);
   const [success, setSuccess] = useState(false);
 
-  // =========================
-  // VALIDATION
-  // =========================
-
   const validateForm = () => {
     const newErrors = {};
 
@@ -61,10 +57,6 @@ function Login() {
     return Object.keys(newErrors).length === 0;
   };
 
-  // =========================
-  // HANDLE INPUT CHANGE
-  // =========================
-
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -78,10 +70,6 @@ function Login() {
       [name]: "",
     }));
   };
-
-  // =========================
-  // HANDLE LOGIN
-  // =========================
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -132,7 +120,6 @@ function Login() {
     <div className="min-h-screen bg-[#f3f3f1] px-4 py-10 dark:bg-[#111111] sm:py-14">
       <div className="mx-auto flex min-h-[calc(100vh-5rem)] w-full max-w-[520px] flex-col justify-center">
 
-        {/* LOGO */}
         <div className="mb-9 flex justify-center">
           <Link
             to="/"
@@ -148,10 +135,8 @@ function Login() {
           </Link>
         </div>
 
-        {/* MAIN CARD */}
         <div className="border border-[#dededb] bg-white dark:border-[#292929] dark:bg-[#171717]">
 
-          {/* HEADER */}
           <div className="border-b border-[#e5e5e2] px-6 py-7 sm:px-9 sm:py-8 dark:border-[#292929]">
             <div className="flex items-start justify-between gap-5">
               <div>
@@ -176,7 +161,6 @@ function Login() {
 
           <div className="px-6 py-7 sm:px-9 sm:py-8">
 
-            {/* ERROR */}
             {error && (
               <div className="mb-6 flex items-start gap-3 border border-red-200 bg-red-50 px-4 py-3.5 text-[12px] font-medium text-red-600 dark:border-red-900/40 dark:bg-red-950/20 dark:text-red-400">
                 <FiAlertCircle
@@ -188,7 +172,6 @@ function Login() {
               </div>
             )}
 
-            {/* SUCCESS */}
             {success && (
               <div className="mb-6 flex items-center gap-3 border border-green-200 bg-green-50 px-4 py-3.5 text-[12px] font-medium text-green-600 dark:border-green-900/40 dark:bg-green-950/20 dark:text-green-400">
                 <FiCheck
@@ -205,7 +188,6 @@ function Login() {
               className="space-y-5"
             >
 
-              {/* EMAIL */}
               <div>
                 <label className="mb-2 block text-[10px] font-bold uppercase tracking-[0.12em] text-gray-700 dark:text-gray-300">
                   Email address
@@ -238,7 +220,6 @@ function Login() {
                 )}
               </div>
 
-              {/* PASSWORD */}
               <div>
                 <div className="mb-2 flex items-center justify-between">
                   <label className="block text-[10px] font-bold uppercase tracking-[0.12em] text-gray-700 dark:text-gray-300">
@@ -294,7 +275,6 @@ function Login() {
                 )}
               </div>
 
-              {/* REMEMBER ME */}
               <div className="pt-1">
                 <label className="flex cursor-pointer items-center gap-3">
                   <input
@@ -312,7 +292,6 @@ function Login() {
                 </label>
               </div>
 
-              {/* BUTTON */}
               <button
                 type="submit"
                 disabled={loading}
@@ -336,7 +315,6 @@ function Login() {
               </button>
             </form>
 
-            {/* REGISTER */}
             <div className="mt-7 border-t border-[#e5e5e2] pt-6 text-center dark:border-[#292929]">
               <p className="text-[12px] text-gray-500 dark:text-gray-400">
                 New to Shoply?{" "}
@@ -350,7 +328,6 @@ function Login() {
               </p>
             </div>
 
-            {/* SECURITY */}
             <div className="mt-6 flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.08em] text-gray-400">
               <FiShield size={13} />
 

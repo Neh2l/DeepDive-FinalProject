@@ -16,17 +16,9 @@ import { useSelector } from "react-redux";
 import { getProducts } from "../Apis/productsApi";
 
 function Cart() {
-  // =========================================================
-  // CART ITEMS
-  // =========================================================
-
   const cartItems = useSelector(
     (state) => state.cart.items
   );
-
-  // =========================================================
-  // API PRODUCTS
-  // =========================================================
 
   const [products, setProducts] = useState([]);
   const [loadingProducts, setLoadingProducts] = useState(true);
@@ -43,7 +35,6 @@ function Cart() {
           response
         );
 
-        // Handle different possible backend response shapes
         const productsData =
           response?.data?.products ||
           response?.data ||
@@ -70,17 +61,9 @@ function Cart() {
     fetchProducts();
   }, []);
 
-  // =========================================================
-  // PRODUCTS ALREADY IN CART
-  // =========================================================
-
   const cartProductIds = cartItems.map(
     (item) => item.id || item._id
   );
-
-  // =========================================================
-  // SUGGESTED PRODUCTS
-  // =========================================================
 
   const suggestedProducts = products
     .filter((product) => {
@@ -90,10 +73,6 @@ function Cart() {
       return !cartProductIds.includes(productId);
     })
     .slice(0, 8);
-
-  // =========================================================
-  // RENDER
-  // =========================================================
 
   return (
     <div
@@ -105,10 +84,6 @@ function Cart() {
         dark:text-white
       "
     >
-      {/* =====================================================
-          MAIN
-      ====================================================== */}
-
       <main
         className="
           mx-auto
@@ -125,10 +100,6 @@ function Cart() {
           xl:px-12
         "
       >
-        {/* =====================================================
-            PAGE HEADER
-        ====================================================== */}
-
         <header
           className="
             mb-10
@@ -150,8 +121,6 @@ function Cart() {
             "
           >
             <div>
-              {/* BRAND */}
-
               <div className="mb-3 flex items-center gap-2">
                 <span
                   className="
@@ -175,8 +144,6 @@ function Cart() {
                 </span>
               </div>
 
-              {/* TITLE */}
-
               <h1
                 className="
                   text-[32px]
@@ -193,8 +160,6 @@ function Cart() {
                 Shopping bag
               </h1>
 
-              {/* DESCRIPTION */}
-
               <p
                 className="
                   mt-3
@@ -209,8 +174,6 @@ function Cart() {
                 completing your order.
               </p>
             </div>
-
-            {/* CART COUNT */}
 
             <div
               className="
@@ -237,10 +200,6 @@ function Cart() {
           </div>
         </header>
 
-        {/* =====================================================
-            MAIN CART
-        ====================================================== */}
-
         <div
           className={
             cartItems.length === 0
@@ -256,10 +215,6 @@ function Cart() {
               `
           }
         >
-          {/* ===================================================
-              CART ITEMS
-          ==================================================== */}
-
           <section
             className="
               border
@@ -270,10 +225,6 @@ function Cart() {
             "
           >
             {cartItems.length === 0 ? (
-              /* =================================================
-                  EMPTY CART
-              ================================================== */
-
               <div
                 className="
                   flex
@@ -288,8 +239,6 @@ function Cart() {
                   sm:px-10
                 "
               >
-                {/* ICON */}
-
                 <div
                   className="
                     mb-7
@@ -314,8 +263,6 @@ function Cart() {
                   />
                 </div>
 
-                {/* LABEL */}
-
                 <p
                   className="
                     text-[9px]
@@ -327,8 +274,6 @@ function Cart() {
                 >
                   Your shopping bag
                 </p>
-
-                {/* TITLE */}
 
                 <h2
                   className="
@@ -346,8 +291,6 @@ function Cart() {
                   Your bag is empty
                 </h2>
 
-                {/* DESCRIPTION */}
-
                 <p
                   className="
                     mt-3
@@ -361,8 +304,6 @@ function Cart() {
                   Discover pieces you'll love and
                   add them to your shopping bag.
                 </p>
-
-                {/* CTA */}
 
                 <Link
                   to="/products"
@@ -397,8 +338,6 @@ function Cart() {
                     "
                   />
                 </Link>
-
-                {/* TRUST */}
 
                 <div
                   className="
@@ -454,10 +393,6 @@ function Cart() {
             )}
           </section>
 
-          {/* ===================================================
-              CART SUMMARY
-          ==================================================== */}
-
           {cartItems.length > 0 && (
             <aside className="lg:sticky lg:top-6">
               <CartSummary />
@@ -465,17 +400,9 @@ function Cart() {
           )}
         </div>
 
-        {/* =====================================================
-            SUGGESTED FOR YOU
-        ====================================================== */}
-
         {!loadingProducts &&
           suggestedProducts.length > 0 && (
             <section className="mt-20">
-              {/* =================================================
-                  SECTION HEADER
-              ================================================== */}
-
               <div
                 className="
                   mb-8
@@ -494,8 +421,6 @@ function Cart() {
                 "
               >
                 <div>
-                  {/* LABEL */}
-
                   <div className="mb-3 flex items-center gap-2">
                     <FiStar
                       size={13}
@@ -515,8 +440,6 @@ function Cart() {
                     </span>
                   </div>
 
-                  {/* TITLE */}
-
                   <h2
                     className="
                       text-[26px]
@@ -532,8 +455,6 @@ function Cart() {
                     You may also like
                   </h2>
 
-                  {/* DESCRIPTION */}
-
                   <p
                     className="
                       mt-2
@@ -545,8 +466,6 @@ function Cart() {
                     More pieces selected for you
                   </p>
                 </div>
-
-                {/* VIEW ALL */}
 
                 <Link
                   to="/products"
@@ -580,10 +499,6 @@ function Cart() {
                   />
                 </Link>
               </div>
-
-              {/* =================================================
-                  PRODUCTS CATALOGUE
-              ================================================== */}
 
               <div
                 className="
@@ -645,14 +560,8 @@ function Cart() {
             </section>
           )}
 
-        {/* =====================================================
-            LOADING STATE
-        ====================================================== */}
-
         {loadingProducts && (
           <section className="mt-20">
-            {/* HEADER SKELETON */}
-
             <div
               className="
                 mb-8
@@ -695,8 +604,6 @@ function Cart() {
               />
             </div>
 
-            {/* PRODUCTS CATALOGUE SKELETON */}
-
             <div
               className="
                 border
@@ -737,8 +644,6 @@ function Cart() {
                         dark:bg-[#191919]
                       "
                     >
-                      {/* IMAGE */}
-
                       <div
                         className="
                           aspect-[3/4]
@@ -747,8 +652,6 @@ function Cart() {
                           dark:bg-[#222]
                         "
                       />
-
-                      {/* CONTENT */}
 
                       <div
                         className="

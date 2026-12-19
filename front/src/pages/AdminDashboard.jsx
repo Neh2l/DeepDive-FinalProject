@@ -88,39 +88,15 @@ function AdminDashboard() {
 
   const cartItems = useSelector((state) => state.cart.items || []);
 
-  /*
-  ========================================
-  USERS FROM BACKEND
-  ========================================
-  */
-
   const [users, setUsers] = useState([]);
   const [usersLoading, setUsersLoading] = useState(true);
-
-  /*
-  ========================================
-  PRODUCTS FROM BACKEND
-  ========================================
-  */
 
   const [products, setProducts] = useState([]);
   const [productsLoading, setProductsLoading] = useState(true);
   const [productError, setProductError] = useState("");
 
-  /*
-  ========================================
-  CATEGORIES FROM BACKEND
-  ========================================
-  */
-
   const [categories, setCategories] = useState([]);
   const [categoriesLoading, setCategoriesLoading] = useState(true);
-
-  /*
-  ========================================
-  CATEGORY MODAL
-  ========================================
-  */
 
   const [showCategoryModal, setShowCategoryModal] = useState(false);
 
@@ -129,12 +105,6 @@ function AdminDashboard() {
   const [categoryName, setCategoryName] = useState("");
 
   const [categorySearch, setCategorySearch] = useState("");
-
-  /*
-  ========================================
-  LOAD USERS
-  ========================================
-  */
 
   useEffect(() => {
     const loadUsers = async () => {
@@ -160,12 +130,6 @@ function AdminDashboard() {
     loadUsers();
   }, []);
 
-  /*
-  ========================================
-  LOAD PRODUCTS
-  ========================================
-  */
-
   useEffect(() => {
     const loadProducts = async () => {
       try {
@@ -188,12 +152,6 @@ function AdminDashboard() {
 
     loadProducts();
   }, []);
-
-  /*
-  ========================================
-  LOAD CATEGORIES
-  ========================================
-  */
 
   useEffect(() => {
     const loadCategories = async () => {
@@ -220,8 +178,6 @@ function AdminDashboard() {
   }, []);
 
   const [activePage, setActivePage] = useState("Dashboard");
-
-  /* ===== SALES DATA (Dashboard) ===== */
 
   const [salesOrders, setSalesOrders] = useState([]);
   const [salesLoading, setSalesLoading] = useState(false);
@@ -260,8 +216,6 @@ function AdminDashboard() {
 
     loadSalesOrders();
   }, [activePage]);
-
-  /* ===== ORDERS PAGE ===== */
 
   useEffect(() => {
     if (activePage !== "Orders") return;
@@ -351,12 +305,6 @@ function AdminDashboard() {
 
   const adminName = currentUser?.name || "Ahmed";
 
-  /*
-  ========================================
-  DYNAMIC DATA
-  ========================================
-  */
-
   const totalProducts = products.length;
 
   const totalCustomers = users.filter((user) => user.role === "Buyer").length;
@@ -373,12 +321,6 @@ function AdminDashboard() {
 
   const averageRating = "4.5";
 
-  /*
-  ========================================
-  CATEGORY NAME HELPER
-  ========================================
-  */
-
   const getCategoryName = (category) => {
     const categoryId = typeof category === "object" ? category?._id : category;
 
@@ -388,12 +330,6 @@ function AdminDashboard() {
       "Uncategorized"
     );
   };
-
-  /*
-  ========================================
-  FILTERED PRODUCTS
-  ========================================
-  */
 
   const filteredProducts = useMemo(() => {
     const search = searchTerm.trim().toLowerCase();
@@ -413,12 +349,6 @@ function AdminDashboard() {
     });
   }, [products, searchTerm, categories]);
 
-  /*
-  ========================================
-  FILTERED CATEGORIES
-  ========================================
-  */
-
   const filteredCategories = useMemo(() => {
     const search = categorySearch.trim().toLowerCase();
 
@@ -430,12 +360,6 @@ function AdminDashboard() {
       category.name?.toLowerCase().includes(search),
     );
   }, [categories, categorySearch]);
-
-  /*
-  ========================================
-  SALES DATA
-  ========================================
-  */
 
   const MONTH_LABELS = [
     "Jan",
@@ -496,12 +420,6 @@ function AdminDashboard() {
     previousMonthSales > 0
       ? ((currentMonthSales - previousMonthSales) / previousMonthSales) * 100
       : null;
-  /*
-  ========================================
-  PRODUCT MODAL
-  ========================================
-  */
-
   const openAddProduct = () => {
     setEditingProduct(null);
 
@@ -551,12 +469,6 @@ function AdminDashboard() {
     }));
   };
 
-  /*
-  ========================================
-  ADD / EDIT PRODUCT
-  ========================================
-  */
-
   const handleProductSubmit = async (e) => {
     e.preventDefault();
 
@@ -568,12 +480,6 @@ function AdminDashboard() {
 
     const stock = Number(productForm.stock);
     const rate = Number(productForm.rate);
-
-    /*
-    ========================================
-    PRODUCT VALIDATION
-    ========================================
-    */
 
     if (!productTitle) {
       toast.error("Please enter product name");
@@ -658,12 +564,6 @@ function AdminDashboard() {
         formData.append("images", productForm.image);
       }
 
-      /*
-      ========================================
-      EDIT PRODUCT
-      ========================================
-      */
-
       if (editingProduct) {
         const response = await updateProductApi(editingProduct._id, formData);
 
@@ -680,11 +580,6 @@ function AdminDashboard() {
         });
       } else {
 
-      /*
-      ========================================
-      CREATE PRODUCT
-      ========================================
-      */
         const response = await createProduct(formData);
 
         const newProduct = response.data;
@@ -709,12 +604,6 @@ function AdminDashboard() {
       );
     }
   };
-
-  /*
-  ========================================
-  DELETE PRODUCT
-  ========================================
-  */
 
   const handleDeleteProduct = async (id) => {
     toast.warning("Are you sure you want to delete this product?", {
@@ -755,12 +644,6 @@ function AdminDashboard() {
     });
   };
 
-  /*
-  ========================================
-  CATEGORY MODAL
-  ========================================
-  */
-
   const openAddCategory = () => {
     setEditingCategory(null);
     setCategoryName("");
@@ -778,12 +661,6 @@ function AdminDashboard() {
     setEditingCategory(null);
     setCategoryName("");
   };
-
-  /*
-  ========================================
-  CATEGORY VALIDATION
-  ========================================
-  */
 
   const validateCategoryName = (name) => {
     const trimmedName = name.trim();
@@ -819,12 +696,6 @@ function AdminDashboard() {
 
     return "";
   };
-
-  /*
-  ========================================
-  ADD / EDIT CATEGORY
-  ========================================
-  */
 
   const handleCategorySubmit = async (e) => {
     e.preventDefault();
@@ -907,12 +778,6 @@ function AdminDashboard() {
     }
   };
 
-  /*
-  ========================================
-  DELETE CATEGORY
-  ========================================
-  */
-
   const handleDeleteCategory = (id) => {
     toast.warning("Are you sure you want to delete this category?", {
       description: "Categories containing products cannot be deleted.",
@@ -962,22 +827,10 @@ function AdminDashboard() {
     });
   };
 
-  /*
-  ========================================
-  LOGOUT
-  ========================================
-  */
-
   const handleLogout = () => {
     dispatch(logoutUser());
     navigate("/login");
   };
-
-  /*
-  ========================================
-  SIDEBAR
-  ========================================
-  */
 
   const menuItems = [
     {
@@ -1010,12 +863,6 @@ function AdminDashboard() {
     setActivePage(name);
     setSidebarOpen(false);
   };
-
-  /*
-  ========================================
-  STAT CARD
-  ========================================
-  */
 
   const StatCard = ({ title, value, icon: Icon, trend, description }) => {
     return (
@@ -1107,7 +954,6 @@ const renderOrders = () => {
 
   return (
     <div className="space-y-6">
-      {/* ================= HEADER ================= */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <div className="flex items-center gap-3">
@@ -1182,9 +1028,7 @@ const renderOrders = () => {
         </button>
       </div>
 
-      {/* ================= STATS ================= */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {/* Total Orders */}
         <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:border-gray-800 dark:bg-[#1a1a1a]">
           <div className="flex items-start justify-between">
             <div>
@@ -1207,7 +1051,6 @@ const renderOrders = () => {
           </div>
         </div>
 
-        {/* Pending */}
         <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:border-gray-800 dark:bg-[#1a1a1a]">
           <div className="flex items-start justify-between">
             <div>
@@ -1230,7 +1073,6 @@ const renderOrders = () => {
           </div>
         </div>
 
-        {/* Shipped */}
         <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:border-gray-800 dark:bg-[#1a1a1a]">
           <div className="flex items-start justify-between">
             <div>
@@ -1253,7 +1095,6 @@ const renderOrders = () => {
           </div>
         </div>
 
-        {/* Delivered */}
         <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:border-gray-800 dark:bg-[#1a1a1a]">
           <div className="flex items-start justify-between">
             <div>
@@ -1277,10 +1118,8 @@ const renderOrders = () => {
         </div>
       </div>
 
-      {/* ================= FILTER BAR ================= */}
       <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-[#1a1a1a]">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
-          {/* Search */}
           <div className="relative w-full xl:max-w-md">
             <FiSearch
               size={18}
@@ -1324,7 +1163,6 @@ const renderOrders = () => {
           </div>
 
           <div className="flex flex-col gap-3 sm:flex-row">
-            {/* Status Filter */}
             <div className="relative">
               <select
                 value={orderStatusFilter}
@@ -1370,7 +1208,6 @@ const renderOrders = () => {
               />
             </div>
 
-            {/* Clear */}
             {(orderSearch || orderStatusFilter) && (
               <button
                 type="button"
@@ -1411,9 +1248,7 @@ const renderOrders = () => {
         </div>
       </div>
 
-      {/* ================= ORDERS TABLE ================= */}
       <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm dark:border-gray-800 dark:bg-[#1a1a1a]">
-        {/* Table Header */}
         <div className="border-b border-gray-100 px-6 py-5 dark:border-gray-800">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <div>
@@ -1487,7 +1322,6 @@ const renderOrders = () => {
                     key={order._id}
                     className="group transition-colors duration-200 hover:bg-[#fffdf5] dark:hover:bg-[#202020]"
                   >
-                    {/* ORDER */}
                     <td className="px-6 py-5 align-top">
                       <div>
                         <p className="font-mono text-xs font-black text-gray-900 dark:text-white">
@@ -1501,7 +1335,6 @@ const renderOrders = () => {
                       </div>
                     </td>
 
-                    {/* CUSTOMER */}
                  <td className="px-6 py-5 align-top">
   <div className="max-w-[220px]">
     <p className="truncate text-sm font-black text-gray-800 dark:text-gray-100">
@@ -1518,7 +1351,6 @@ const renderOrders = () => {
   </div>
 </td>
 
-                    {/* PRODUCTS */}
                     <td className="px-6 py-5 align-top">
                       <div className="space-y-3">
                         {order.items?.map((item, index) => {
@@ -1593,14 +1425,12 @@ const renderOrders = () => {
                       </div>
                     </td>
 
-                    {/* TOTAL */}
                     <td className="px-6 py-5 align-top">
                       <p className="whitespace-nowrap text-sm font-black text-gray-900 dark:text-white">
                         {Number(order.total || 0).toFixed(2)} EGP
                       </p>
                     </td>
 
-                    {/* PAYMENT */}
                     <td className="px-6 py-5 align-top">
                       <div className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 dark:border-gray-700 dark:bg-gray-800">
                         <span className="text-sm">💵</span>
@@ -1613,7 +1443,6 @@ const renderOrders = () => {
                       </div>
                     </td>
 
-                    {/* STATUS */}
                     <td className="px-6 py-5 align-top">
                       <div className="flex flex-col items-start gap-2">
                         <span
@@ -1674,7 +1503,6 @@ const renderOrders = () => {
                       </div>
                     </td>
 
-                    {/* DATE */}
                     <td className="px-6 py-5 align-top">
                       <div className="whitespace-nowrap">
                         <p className="text-sm font-bold text-gray-700 dark:text-gray-200">
@@ -1705,7 +1533,6 @@ const renderOrders = () => {
           </div>
         )}
 
-        {/* ================= PAGINATION ================= */}
         {ordersTotal > 10 && (
           <div className="flex flex-col gap-4 border-t border-gray-100 px-6 py-5 sm:flex-row sm:items-center sm:justify-between dark:border-gray-800">
             <p className="text-xs font-medium text-gray-400">
@@ -1789,7 +1616,6 @@ const renderOrders = () => {
         )}
       </div>
 
-      {/* ================= SMALL SUMMARY ================= */}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
         <div className="rounded-xl border border-gray-100 bg-white px-4 py-4 shadow-sm dark:border-gray-800 dark:bg-[#1a1a1a]">
           <p className="text-xs font-bold text-gray-400">Pending</p>
@@ -1862,7 +1688,6 @@ const renderSettings = () => {
 
   return (
     <div className="min-h-full bg-[#f7f7f7] p-4 sm:p-6 lg:p-8 dark:bg-[#111111]">
-      {/* Page Header */}
       <div className="mb-7">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -1897,10 +1722,8 @@ const renderSettings = () => {
         </div>
       </div>
 
-      {/* Main Card */}
       <form onSubmit={handleFooterSave}>
         <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-[#1a1a1a]">
-          {/* Card Header */}
           <div className="border-b border-gray-100 px-5 py-5 sm:px-7 dark:border-gray-800">
             <div className="flex items-start gap-4">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#fff7cc] text-[#d5a900]">
@@ -1920,10 +1743,8 @@ const renderSettings = () => {
             </div>
           </div>
 
-          {/* Contact Information */}
           <div className="p-5 sm:p-7">
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-              {/* Phone */}
               <div>
                 <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
                   Phone Number
@@ -1943,7 +1764,6 @@ const renderSettings = () => {
                 </div>
               </div>
 
-              {/* Email */}
               <div>
                 <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
                   Email Address
@@ -1963,7 +1783,6 @@ const renderSettings = () => {
                 </div>
               </div>
 
-              {/* Location */}
               <div>
                 <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
                   Location
@@ -1985,7 +1804,6 @@ const renderSettings = () => {
             </div>
           </div>
 
-          {/* Social Media */}
           <div className="border-t border-gray-100 dark:border-gray-800">
             <div className="px-5 py-5 sm:px-7">
               <div className="flex items-start gap-4">
@@ -2007,7 +1825,6 @@ const renderSettings = () => {
             </div>
 
             <div className="grid grid-cols-1 gap-5 border-t border-gray-100 p-5 sm:grid-cols-2 sm:p-7 dark:border-gray-800">
-              {/* Facebook */}
               <div>
                 <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
                   Facebook
@@ -2027,7 +1844,6 @@ const renderSettings = () => {
                 </div>
               </div>
 
-              {/* Instagram */}
               <div>
                 <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
                   Instagram
@@ -2047,7 +1863,6 @@ const renderSettings = () => {
                 </div>
               </div>
 
-              {/* Twitter */}
               <div>
                 <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
                   X / Twitter
@@ -2067,7 +1882,6 @@ const renderSettings = () => {
                 </div>
               </div>
 
-              {/* YouTube */}
               <div>
                 <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
                   YouTube
@@ -2089,7 +1903,6 @@ const renderSettings = () => {
             </div>
           </div>
 
-          {/* Bottom Action */}
           <div className="flex flex-col gap-4 border-t border-gray-100 bg-[#fafafa] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7 dark:border-gray-800 dark:bg-[#151515]">
             <div>
               <p className="text-sm font-bold text-gray-900 dark:text-white">
@@ -2116,12 +1929,6 @@ const renderSettings = () => {
     </div>
   );
 };
-
-  /*
-  ========================================
-  DASHBOARD PAGE
-  ========================================
-  */
 
   const renderDashboard = () => {
     const today = new Date();
@@ -2197,7 +2004,6 @@ const renderSettings = () => {
         <br />
 
         <div className="mb-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-[#2a2a2a] dark:bg-[#1a1a1a]">
-          {/* Header */}
           <div className="flex flex-col gap-4 border-b border-slate-100 p-6 sm:flex-row sm:items-center sm:justify-between dark:border-[#2a2a2a]">
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-900 text-white shadow-sm dark:bg-emerald-500/10 dark:text-emerald-400">
@@ -2235,7 +2041,6 @@ const renderSettings = () => {
             )}
           </div>
 
-          {/* Quick stats strip - derived from the same real salesData */}
           <div className="grid grid-cols-3 divide-x divide-slate-100 border-b border-slate-100 dark:divide-[#2a2a2a] dark:border-[#2a2a2a]">
             <div className="p-5">
               <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
@@ -2271,10 +2076,8 @@ const renderSettings = () => {
             </div>
           </div>
 
-          {/* Chart */}
           <div className="p-6">
             <div className="relative flex h-64 items-end gap-2 sm:gap-4">
-              {/* Grid lines */}
               <div className="pointer-events-none absolute inset-0 flex flex-col justify-between">
                 {[0, 1, 2, 3].map((line) => (
                   <div
@@ -2448,12 +2251,6 @@ const renderSettings = () => {
       </>
     );
   };
-
-  /*
-  ========================================
-  PRODUCTS PAGE
-  ========================================
-  */
 
   const renderProducts = () => {
     return (
@@ -2653,12 +2450,6 @@ const renderSettings = () => {
     );
   };
 
-  /*
-  ========================================
-  CATEGORIES PAGE
-  ========================================
-  */
-
   const renderCategories = () => {
     return (
       <>
@@ -2846,12 +2637,6 @@ const renderSettings = () => {
       </>
     );
   };
-
-  /*
-  ========================================
-  CUSTOMERS PAGE
-  ========================================
-  */
 
   const renderCustomers = () => {
     const customerUsers = users.filter((user) => user.role === "Buyer");
@@ -3047,18 +2832,6 @@ const renderSettings = () => {
     );
   };
 
-  /*
-  ========================================
-  ORDERS PAGE
-  ========================================
-  */
-
-  /*
-  ========================================
-  OTHER PAGES
-  ========================================
-  */
-
   const renderPlaceholder = (title, description, Icon) => {
     return (
       <div className="flex min-h-[500px] items-center justify-center">
@@ -3083,12 +2856,6 @@ const renderSettings = () => {
       </div>
     );
   };
-
-  /*
-  ========================================
-  PAGE SWITCHER
-  ========================================
-  */
 
   const renderPage = () => {
     switch (activePage) {
@@ -3131,8 +2898,6 @@ const renderSettings = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#111111] dark:text-white">
-      {/* Mobile Overlay */}
-
       {sidebarOpen && (
         <button
           onClick={() => setSidebarOpen(false)}
@@ -3141,15 +2906,11 @@ const renderSettings = () => {
         />
       )}
 
-      {/* Sidebar */}
-
       <aside
         className={`fixed left-0 top-0 z-50 flex h-screen w-64 flex-col border-r border-slate-800 bg-slate-950 text-white transition-transform duration-300 ${
           sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
-        {/* Logo */}
-
         <div className="flex h-20 items-center border-b border-white/10 px-6">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-yellow-400 text-slate-950 shadow-lg">
@@ -3165,8 +2926,6 @@ const renderSettings = () => {
             </div>
           </div>
         </div>
-
-        {/* Menu */}
 
         <div className="flex-1 overflow-y-auto px-4 py-6">
           <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
@@ -3215,8 +2974,6 @@ const renderSettings = () => {
           </nav>
         </div>
 
-        {/* Admin */}
-
         <div className="border-t border-white/10 p-4">
           <div className="mb-3 flex items-center gap-3 rounded-xl bg-white/5 p-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-yellow-400 font-bold text-slate-950">
@@ -3242,11 +2999,7 @@ const renderSettings = () => {
         </div>
       </aside>
 
-      {/* Main */}
-
       <div className="lg:pl-64">
-        {/* Header */}
-
         <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-slate-200 bg-white/90 px-4 backdrop-blur-xl dark:border-[#2a2a2a] dark:bg-[#171717]/90 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
             <button
@@ -3276,14 +3029,10 @@ const renderSettings = () => {
           </div>
         </header>
 
-        {/* Content */}
-
         <main className="mx-auto max-w-[1600px] p-4 sm:p-6 lg:p-8">
           {renderPage()}
         </main>
       </div>
-
-      {/* Add/Edit Product Modal */}
 
       {showProductModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
@@ -3472,8 +3221,6 @@ const renderSettings = () => {
           </div>
         </div>
       )}
-
-      {/* Add/Edit Category Modal */}
 
       {showCategoryModal && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">

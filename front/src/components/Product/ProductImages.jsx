@@ -39,8 +39,6 @@ function ProductImages({ product }) {
 
   return (
     <div className="grid gap-4 lg:grid-cols-[88px_minmax(0,1fr)]">
-      {/* THUMBNAILS */}
-
       <div className="order-2 flex gap-3 overflow-x-auto pb-1 lg:order-1 lg:flex-col lg:overflow-visible">
         {images.map((image, index) => (
           <button
@@ -101,8 +99,6 @@ function ProductImages({ product }) {
         ))}
       </div>
 
-      {/* MAIN IMAGE */}
-
       <div
         className="
           group/main
@@ -122,8 +118,6 @@ function ProductImages({ product }) {
           dark:bg-[#1a1a1a]
         "
       >
-        {/* Background */}
-
         <div
           className="
             pointer-events-none
@@ -133,8 +127,6 @@ function ProductImages({ product }) {
             dark:bg-[radial-gradient(circle_at_50%_45%,#2a2a2a_0%,#1a1a1a_50%,#151515_100%)]
           "
         />
-
-        {/* Yellow Glow */}
 
         <div
           className="
@@ -149,8 +141,6 @@ function ProductImages({ product }) {
             blur-3xl
           "
         />
-
-        {/* Product Image */}
 
         {activeImage ? (
           <img
@@ -174,8 +164,6 @@ function ProductImages({ product }) {
             No image available
           </div>
         )}
-
-        {/* IMAGE COUNTER */}
 
         {images.length > 1 && (
           <div
@@ -203,8 +191,6 @@ function ProductImages({ product }) {
             {activeIndex + 1} / {images.length}
           </div>
         )}
-
-        {/* FULLSCREEN */}
 
         <button
           type="button"
@@ -242,8 +228,6 @@ function ProductImages({ product }) {
         >
           <FiMaximize2 size={15} />
         </button>
-
-        {/* PREVIOUS / NEXT */}
 
         {images.length > 1 && (
           <>

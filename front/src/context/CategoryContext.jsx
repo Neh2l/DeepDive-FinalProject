@@ -13,10 +13,6 @@ export const CategoryProvider = ({ children }) => {
   const [categories, setCategories] = useState([]);
   const [categoriesLoading, setCategoriesLoading] = useState(false);
 
-  // ==========================================
-  // GET CATEGORIES
-  // ==========================================
-
   const fetchCategories = async () => {
     try {
       setCategoriesLoading(true);
@@ -36,10 +32,6 @@ export const CategoryProvider = ({ children }) => {
       setCategoriesLoading(false);
     }
   };
-
-  // ==========================================
-  // ADD CATEGORY
-  // ==========================================
 
   const addCategory = async (categoryData) => {
     try {
@@ -64,10 +56,6 @@ export const CategoryProvider = ({ children }) => {
       throw error;
     }
   };
-
-  // ==========================================
-  // UPDATE CATEGORY
-  // ==========================================
 
   const updateCategory = async (
     categoryId,
@@ -102,10 +90,6 @@ export const CategoryProvider = ({ children }) => {
     }
   };
 
-  // ==========================================
-  // DELETE CATEGORY
-  // ==========================================
-
   const removeCategory = async (categoryId) => {
     try {
       const response = await deleteCategoryApi(
@@ -126,10 +110,6 @@ export const CategoryProvider = ({ children }) => {
     }
   };
 
-  // ==========================================
-  // INITIAL FETCH
-  // ==========================================
-
   useEffect(() => {
     fetchCategories();
   }, []);
@@ -149,10 +129,6 @@ export const CategoryProvider = ({ children }) => {
     </CategoryContext.Provider>
   );
 };
-
-// ==========================================
-// CUSTOM HOOK
-// ==========================================
 
 export const useCategories = () => {
   const context = useContext(CategoryContext);

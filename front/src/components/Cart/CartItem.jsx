@@ -20,8 +20,6 @@ function CartItem({ item }) {
     <article className="group relative overflow-hidden border border-gray-100 bg-white transition-all duration-300 hover:border-gray-200 hover:shadow-[0_8px_25px_rgba(0,0,0,0.04)] dark:border-[#2a2a2a] dark:bg-[#1a1a1a] dark:hover:border-[#3a3a3a]">
       <div className="flex flex-col gap-6 p-5 sm:flex-row sm:gap-7 sm:p-7 lg:gap-8 lg:p-8">
 
-        {/* PRODUCT IMAGE */}
-
         <div className="relative flex h-40 w-full shrink-0 items-center justify-center overflow-hidden bg-[#f6f6f4] dark:bg-[#222] sm:h-36 sm:w-36 lg:h-40 lg:w-40">
           <img
             src={item.thumbnail}
@@ -34,11 +32,7 @@ function CartItem({ item }) {
           </span>
         </div>
 
-        {/* PRODUCT CONTENT */}
-
         <div className="flex min-w-0 flex-1 flex-col justify-between">
-
-          {/* TOP */}
 
           <div>
             <div className="flex items-start justify-between gap-5">
@@ -53,8 +47,6 @@ function CartItem({ item }) {
                 </h3>
               </div>
 
-              {/* REMOVE */}
-
               <button
                 onClick={() =>
                   dispatch(removeFromCart(item.id))
@@ -65,8 +57,6 @@ function CartItem({ item }) {
                 <FiTrash2 size={15} />
               </button>
             </div>
-
-            {/* PRODUCT INFO */}
 
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px]">
               <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
@@ -88,11 +78,7 @@ function CartItem({ item }) {
             </div>
           </div>
 
-          {/* BOTTOM */}
-
           <div className="mt-8 flex flex-col gap-6 border-t border-gray-100 pt-6 sm:flex-row sm:items-end sm:justify-between dark:border-[#2a2a2a]">
-
-            {/* QUANTITY */}
 
             <div>
               <p className="mb-2.5 text-[9px] font-bold uppercase tracking-[0.18em] text-gray-400">
@@ -130,8 +116,6 @@ function CartItem({ item }) {
                 </button>
               </div>
             </div>
-
-            {/* PRICE */}
 
             <div className="sm:min-w-[150px] sm:text-right">
               <p className="mb-1.5 text-[10px] uppercase tracking-[0.08em] text-gray-400">

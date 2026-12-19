@@ -29,10 +29,6 @@ function DealsSection({ products = [], loading = false }) {
     seconds: 19,
   });
 
-  // =========================================================
-  // COUNTDOWN
-  // =========================================================
-
   useEffect(() => {
     const timer = setInterval(() => {
       setTimeLeft((prev) => {
@@ -91,10 +87,6 @@ function DealsSection({ products = [], loading = false }) {
     >
       <div className="mx-auto max-w-[1400px]">
 
-        {/* =====================================================
-            EDITORIAL HEADER
-        ====================================================== */}
-
         <div
           className="
             border-b
@@ -115,13 +107,7 @@ function DealsSection({ products = [], loading = false }) {
             "
           >
 
-            {/* =================================================
-                LEFT CONTENT
-            ================================================== */}
-
             <div className="max-w-[700px]">
-
-              {/* LABEL */}
 
               <div
                 className="
@@ -141,8 +127,6 @@ function DealsSection({ products = [], loading = false }) {
 
                 Limited edition offers
               </div>
-
-              {/* TITLE */}
 
               <h2
                 className="
@@ -164,8 +148,6 @@ function DealsSection({ products = [], loading = false }) {
                 </span>
               </h2>
 
-              {/* DESCRIPTION */}
-
               <p
                 className="
                   mt-5
@@ -183,10 +165,6 @@ function DealsSection({ products = [], loading = false }) {
 
             </div>
 
-            {/* =================================================
-                COUNTDOWN
-            ================================================== */}
-
             <div
               className="
                 flex
@@ -195,8 +173,6 @@ function DealsSection({ products = [], loading = false }) {
                 lg:mb-1
               "
             >
-
-              {/* CLOCK */}
 
               <div
                 className="
@@ -218,8 +194,6 @@ function DealsSection({ products = [], loading = false }) {
                   strokeWidth={1.5}
                 />
               </div>
-
-              {/* TIME */}
 
               <div>
 
@@ -279,15 +253,7 @@ function DealsSection({ products = [], loading = false }) {
           </div>
         </div>
 
-        {/* =====================================================
-            PRODUCTS AREA
-        ====================================================== */}
-
         <div className="mt-8">
-
-          {/* ===================================================
-              PRODUCTS HEADER
-          ==================================================== */}
 
           <div
             className="
@@ -301,8 +267,6 @@ function DealsSection({ products = [], loading = false }) {
               dark:border-[#2a2a2a]
             "
           >
-
-            {/* LEFT */}
 
             <div className="flex items-center gap-3">
 
@@ -353,10 +317,6 @@ function DealsSection({ products = [], loading = false }) {
               </div>
 
             </div>
-
-            {/* =================================================
-                ARROWS
-            ================================================== */}
 
             <div className="flex items-center gap-2">
 
@@ -424,10 +384,6 @@ function DealsSection({ products = [], loading = false }) {
 
           </div>
 
-          {/* ===================================================
-              CARDS CONTAINER
-          ==================================================== */}
-
           <div
             className="
               relative
@@ -443,8 +399,6 @@ function DealsSection({ products = [], loading = false }) {
             "
           >
 
-            {/* YELLOW TOP LINE */}
-
             <div
               className="
                 absolute
@@ -455,10 +409,6 @@ function DealsSection({ products = [], loading = false }) {
                 bg-[#ffd814]
               "
             />
-
-            {/* =================================================
-                LOADING
-            ================================================== */}
 
             {loading ? (
 
@@ -486,10 +436,6 @@ function DealsSection({ products = [], loading = false }) {
               </div>
 
             ) : dealProducts.length > 0 ? (
-
-              /* =================================================
-                  SWIPER
-              ================================================== */
 
               <Swiper
                 modules={[Autoplay, Navigation]}
@@ -559,10 +505,6 @@ function DealsSection({ products = [], loading = false }) {
 
             ) : (
 
-              /* =================================================
-                  EMPTY STATE
-              ================================================== */
-
               <div
                 className="
                   flex
@@ -585,10 +527,6 @@ function DealsSection({ products = [], loading = false }) {
 
         </div>
 
-        {/* =====================================================
-            BOTTOM CTA
-        ====================================================== */}
-
         <div
           className="
             mt-10
@@ -604,8 +542,6 @@ function DealsSection({ products = [], loading = false }) {
             sm:flex-row
           "
         >
-
-          {/* STATUS */}
 
           <div className="flex items-center gap-3">
 
@@ -632,8 +568,6 @@ function DealsSection({ products = [], loading = false }) {
             </span>
 
           </div>
-
-          {/* CTA */}
 
           <Link
             to="/products"

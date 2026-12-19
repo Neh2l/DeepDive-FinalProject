@@ -42,10 +42,6 @@ function Contact() {
     location: "",
   });
 
-  /* =========================================================
-     FETCH FOOTER SETTINGS
-  ========================================================= */
-
   useEffect(() => {
     const fetchFooterSettings = async () => {
       try {
@@ -60,10 +56,6 @@ function Contact() {
     fetchFooterSettings();
   }, []);
 
-  /* =========================================================
-     HANDLE INPUT 
-  ========================================================= */
-
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -72,15 +64,10 @@ function Contact() {
       [name]: value,
     }));
 
-    // Clear error while typing
     if (error) {
       setError("");
     }
   };
-
-  /* =========================================================
-     HANDLE SUBMIT
-  ========================================================= */
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -94,18 +81,13 @@ function Contact() {
         name: formData.name,
         email: formData.email,
 
-        // Backend currently receives only:
-        // name, email, message
-        // So we include the subject inside the message.
         message: `Subject: ${formData.subject}\n\n${formData.message}`,
       };
 
       await sendContactMessage(payload);
 
-      // Show success message
       setSubmitted(true);
 
-      // Clear form
       setFormData({
         name: "",
         email: "",
@@ -113,7 +95,6 @@ function Contact() {
         message: "",
       });
 
-      // Hide success message after 5 seconds
       setTimeout(() => {
         setSubmitted(false);
       }, 5000);
@@ -129,10 +110,6 @@ function Contact() {
     }
   };
 
-  /* =========================================================
-     FAQ TOGGLE
-  ========================================================= */
-
   const toggleFaq = (index) => {
     setOpenFaq(openFaq === index ? null : index);
   };
@@ -140,14 +117,8 @@ function Contact() {
   return (
     <main className="min-h-screen bg-[#f5f5f3] text-[#111] transition-colors duration-300 dark:bg-[#111] dark:text-white">
 
-      {/* =====================================================
-          PAGE HEADER
-      ===================================================== */}
-
       <section className="border-b border-[#deded9] bg-white dark:border-[#292929] dark:bg-[#181818]">
         <div className="mx-auto max-w-[1500px] px-5 py-9 sm:px-8 sm:py-11 lg:px-12 lg:py-14">
-
-          {/* Breadcrumb */}
 
           <div className="flex items-center gap-2 text-[9px] font-bold uppercase tracking-[0.16em] text-gray-400">
             <span>Home</span>
@@ -198,10 +169,6 @@ function Contact() {
         </div>
       </section>
 
-      {/* =====================================================
-          HELP CATEGORIES
-      ===================================================== */}
-
       <section className="mx-auto max-w-[1500px] px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
 
         <div className="grid grid-cols-2 gap-px border border-[#deded9] bg-[#deded9] md:grid-cols-3 lg:grid-cols-6 dark:border-[#292929] dark:bg-[#292929]">
@@ -245,17 +212,9 @@ function Contact() {
         </div>
       </section>
 
-      {/* =====================================================
-          CONTACT + FORM
-      ===================================================== */}
-
       <section className="mx-auto max-w-[1500px] px-5 pb-10 sm:px-8 lg:px-12">
 
         <div className="grid gap-7 lg:grid-cols-[0.72fr_1.28fr]">
-
-          {/* =================================================
-              CUSTOMER SERVICE
-          ================================================= */}
 
           <div className="border border-[#deded9] bg-white dark:border-[#292929] dark:bg-[#181818]">
 
@@ -352,10 +311,6 @@ function Contact() {
             </div>
           </div>
 
-          {/* =================================================
-              CONTACT FORM
-          ================================================= */}
-
           <div className="border border-[#deded9] bg-white dark:border-[#292929] dark:bg-[#181818]">
 
             <div className="border-b border-[#deded9] px-7 py-7 sm:px-8 sm:py-8 dark:border-[#292929]">
@@ -376,8 +331,6 @@ function Contact() {
             </div>
 
             <div className="px-7 py-8 sm:px-8 sm:py-9">
-
-              {/* SUCCESS MESSAGE */}
 
               {submitted && (
                 <div className="mb-7 flex items-start gap-4 border border-green-200 bg-green-50 px-5 py-4 dark:border-green-900/40 dark:bg-green-900/10">
@@ -402,8 +355,6 @@ function Contact() {
 
                 </div>
               )}
-
-              {/* ERROR MESSAGE */}
 
               {error && (
                 <div className="mb-7 flex items-start gap-4 border border-red-200 bg-red-50 px-5 py-4 dark:border-red-900/40 dark:bg-red-900/10">
@@ -433,8 +384,6 @@ function Contact() {
                 className="space-y-7"
               >
 
-                {/* NAME + EMAIL */}
-
                 <div className="grid gap-7 sm:grid-cols-2">
 
                   <InputField
@@ -459,8 +408,6 @@ function Contact() {
 
                 </div>
 
-                {/* SUBJECT */}
-
                 <InputField
                   label="Subject"
                   name="subject"
@@ -470,8 +417,6 @@ function Contact() {
                   onChange={handleChange}
                   required
                 />
-
-                {/* MESSAGE */}
 
                 <div>
 
@@ -511,8 +456,6 @@ function Contact() {
                   />
 
                 </div>
-
-                {/* SUBMIT */}
 
                 <button
                   type="submit"
@@ -566,10 +509,6 @@ function Contact() {
 
         </div>
       </section>
-
-      {/* =====================================================
-          FAQ
-      ===================================================== */}
 
       <section className="mx-auto max-w-[1500px] px-5 pb-14 sm:px-8 lg:px-12">
 
@@ -648,10 +587,6 @@ function Contact() {
   );
 }
 
-/* =========================================================
-   HELP CATEGORY
-========================================================= */
-
 function HelpCategory({ icon, title, text }) {
   return (
     <button
@@ -685,10 +620,6 @@ function HelpCategory({ icon, title, text }) {
     </button>
   );
 }
-
-/* =========================================================
-   CONTACT INFO
-========================================================= */
 
 function ContactInfo({
   icon,
@@ -728,10 +659,6 @@ function ContactInfo({
 
   return content;
 }
-
-/* =========================================================
-   INPUT FIELD
-========================================================= */
 
 function InputField({
   label,
@@ -782,10 +709,6 @@ function InputField({
     </div>
   );
 }
-
-/* =========================================================
-   FAQ ITEM
-========================================================= */
 
 function FAQItem({
   index,

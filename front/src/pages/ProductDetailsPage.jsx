@@ -36,8 +36,6 @@ function ProductDetailsPage() {
     fetchProduct();
   }, [id]);
 
-  // ================= LOADING =================
-
   if (loading) {
     return (
       <main className="min-h-screen bg-[#f6f6f6] dark:bg-[#111111]">
@@ -66,8 +64,6 @@ function ProductDetailsPage() {
       </main>
     );
   }
-
-  // ================= ERROR =================
 
   if (error || !product) {
     return (
@@ -101,12 +97,8 @@ function ProductDetailsPage() {
     );
   }
 
-  // ================= PRODUCT =================
-
   return (
     <main className="min-h-screen bg-[#f6f6f6] dark:bg-[#111111]">
-
-      {/* ================= BREADCRUMB ================= */}
 
       <div className="border-b border-gray-200 bg-white dark:border-[#2a2a2a] dark:bg-[#171717]">
         <div className="mx-auto max-w-[1400px] px-4 py-4 sm:px-6 lg:px-8">
@@ -145,19 +137,13 @@ function ProductDetailsPage() {
         </div>
       </div>
 
-      {/* ================= PRODUCT CONTENT ================= */}
-
       <section className="mx-auto max-w-[1400px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
 
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
 
-          {/* IMAGES */}
-
           <div className="min-w-0">
             <ProductImages product={product} />
           </div>
-
-          {/* DETAILS */}
 
           <div className="min-w-0 rounded-3xl border border-gray-100 bg-white p-6 shadow-sm dark:border-[#2a2a2a] dark:bg-[#1a1a1a] sm:p-8 lg:p-10">
             <ProductDetails product={product} />
@@ -166,8 +152,6 @@ function ProductDetailsPage() {
         </div>
 
       </section>
-
-      {/* ================= BACK TO PRODUCTS ================= */}
 
       <div className="mx-auto max-w-[1400px] px-4 pb-12 sm:px-6 lg:px-8">
 

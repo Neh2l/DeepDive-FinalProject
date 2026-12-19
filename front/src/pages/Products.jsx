@@ -38,10 +38,6 @@ function Products() {
 
   const searchFromUrl = searchParams.get("search") || "";
 
-  // =========================================================
-  // CATEGORIES CONTEXT
-  // =========================================================
-
   const { categories: contextCategories } = useCategories();
 
   const [products, setProducts] = useState([]);
@@ -70,10 +66,6 @@ function Products() {
 
   const productsPerPage = 18;
 
-  // =========================================================
-  // BACKEND CATEGORIES
-  // =========================================================
-
   const backendCategories = useMemo(() => {
     return [
       ...categories,
@@ -83,10 +75,6 @@ function Products() {
       })),
     ];
   }, [contextCategories]);
-
-  // =========================================================
-  // CATEGORY FROM NAVBAR / URL
-  // =========================================================
 
   useEffect(() => {
     if (!categoryFromUrl) {
@@ -104,17 +92,9 @@ function Products() {
     );
   }, [categoryFromUrl, backendCategories]);
 
-  // =========================================================
-  // SEARCH FROM NAVBAR
-  // =========================================================
-
   useEffect(() => {
     setSearch(searchFromUrl);
   }, [searchFromUrl]);
-
-  // =========================================================
-  // FETCH PRODUCTS FROM BACKEND
-  // =========================================================
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -146,10 +126,6 @@ function Products() {
     fetchProducts();
   }, []);
 
-  // =========================================================
-  // MAX PRODUCT PRICE
-  // =========================================================
-
   const maxProductPrice = useMemo(() => {
     if (!products.length) {
       return 2000;
@@ -164,24 +140,14 @@ function Products() {
     );
   }, [products]);
 
-  // =========================================================
-  // DEFAULT MAX PRICE
-  // =========================================================
-
   useEffect(() => {
     if (products.length > 0 && maxPrice === "") {
       setMaxPrice(String(maxProductPrice));
     }
   }, [products, maxProductPrice, maxPrice]);
 
-  // =========================================================
-  // SEARCH + FILTER + SORT
-  // =========================================================
-
   const filteredProducts = useMemo(() => {
     let result = [...products];
-
-    // SEARCH
 
     const searchValue = search.trim().toLowerCase();
 
@@ -212,8 +178,6 @@ function Products() {
       });
     }
 
-    // CATEGORY
-
     if (selectedCategory !== "all") {
       result = result.filter(
         (product) =>
@@ -221,8 +185,6 @@ function Products() {
           String(selectedCategory)
       );
     }
-
-    // PRICE
 
     const minimumPrice =
       minPrice === "" ? 0 : Number(minPrice);
@@ -242,8 +204,6 @@ function Products() {
       );
     });
 
-    // RATING
-
     if (minRating > 0) {
       result = result.filter((product) => {
         const rating =
@@ -253,8 +213,6 @@ function Products() {
       });
     }
 
-    // DISCOUNT
-
     if (onlyDiscounted) {
       result = result.filter((product) => {
         const discount =
@@ -263,8 +221,6 @@ function Products() {
         return discount > 0;
       });
     }
-
-    // SORT
 
     if (sortBy === "price-low") {
       result.sort(
@@ -309,10 +265,6 @@ function Products() {
     sortBy,
   ]);
 
-  // =========================================================
-  // PAGINATION
-  // =========================================================
-
   const totalPages = Math.ceil(
     filteredProducts.length / productsPerPage
   );
@@ -327,10 +279,6 @@ function Products() {
     );
   }, [filteredProducts, currentPage]);
 
-  // =========================================================
-  // RESET PAGE WHEN FILTER CHANGES
-  // =========================================================
-
   useEffect(() => {
     setCurrentPage(1);
   }, [
@@ -342,10 +290,6 @@ function Products() {
     onlyDiscounted,
     sortBy,
   ]);
-
-  // =========================================================
-  // HELPERS
-  // =========================================================
 
   const selectedSortLabel =
     sortOptions.find(
@@ -391,16 +335,8 @@ function Products() {
     }
   };
 
-  // =========================================================
-  // RENDER
-  // =========================================================
-
   return (
     <main className="min-h-screen bg-[#f3f3f1] text-[#111111] dark:bg-[#111111] dark:text-white">
-
-      {/* =====================================================
-          HEADER
-      ====================================================== */}
 
       <section className="border-b border-[#dededb] bg-[#f3f3f1] dark:border-[#292929] dark:bg-[#111111]">
 
@@ -434,8 +370,6 @@ function Products() {
               </p>
 
             </div>
-
-            {/* SEARCH */}
 
             <div className="w-full">
 
@@ -493,10 +427,6 @@ function Products() {
 
       </section>
 
-      {/* =====================================================
-          CATEGORIES
-      ====================================================== */}
-
       <section className="border-b border-[#dededb] bg-white dark:border-[#292929] dark:bg-[#151515]">
 
         <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-10">
@@ -543,13 +473,7 @@ function Products() {
 
       </section>
 
-      {/* =====================================================
-          MAIN
-      ====================================================== */}
-
       <section className="mx-auto max-w-[1500px] px-5 py-8 sm:px-8 lg:px-10 lg:py-12">
-
-        {/* MOBILE CONTROLS */}
 
         <div className="mb-7 flex gap-4 lg:hidden">
 
@@ -636,10 +560,6 @@ function Products() {
 
         <div className="grid gap-10 lg:grid-cols-[230px_minmax(0,1fr)]">
 
-          {/* =================================================
-              SIDEBAR
-          ================================================== */}
-
           <aside className="hidden lg:block">
 
             <div className="sticky top-24">
@@ -678,8 +598,6 @@ function Products() {
               </div>
 
               <div className="space-y-9">
-
-                {/* CATEGORY */}
 
                 <div>
 
@@ -726,8 +644,6 @@ function Products() {
                   </div>
 
                 </div>
-
-                {/* PRICE */}
 
                 <div>
 
@@ -841,8 +757,6 @@ function Products() {
 
                 </div>
 
-                {/* RATING */}
-
                 <div>
 
                   <h3 className="mb-4 text-[9px] font-bold uppercase tracking-[0.18em] text-gray-900 dark:text-white">
@@ -911,8 +825,6 @@ function Products() {
 
                 </div>
 
-                {/* DEALS */}
-
                 <div className="border-t border-[#dededb] pt-7 dark:border-[#303030]">
 
                   <button
@@ -965,13 +877,7 @@ function Products() {
 
           </aside>
 
-          {/* =================================================
-              PRODUCTS AREA
-          ================================================== */}
-
           <div className="min-w-0">
-
-            {/* TOOLBAR */}
 
             <div className="mb-7 flex flex-col gap-4 border-b border-[#d8d8d5] pb-5 sm:flex-row sm:items-end sm:justify-between dark:border-[#303030]">
 
@@ -1005,8 +911,6 @@ function Products() {
                 </div>
 
               </div>
-
-              {/* DESKTOP SORT */}
 
               <div className="relative hidden sm:block">
 
@@ -1085,8 +989,6 @@ function Products() {
 
             </div>
 
-            {/* PRODUCT AREA */}
-
             <div className="relative">
 
               {loading ? (
@@ -1128,8 +1030,6 @@ function Products() {
               )}
 
             </div>
-
-            {/* PAGINATION */}
 
             {!loading &&
               filteredProducts.length > 0 &&
@@ -1210,10 +1110,6 @@ function Products() {
 
       </section>
 
-      {/* =====================================================
-          MOBILE FILTER DRAWER
-      ====================================================== */}
-
       {mobileFiltersOpen && (
         <div className="fixed inset-0 z-[100] lg:hidden">
 
@@ -1256,8 +1152,6 @@ function Products() {
 
             <div className="divide-y divide-gray-200 dark:divide-[#303030]">
 
-              {/* MOBILE PRICE */}
-
               <div className="p-5">
 
                 <h3 className="mb-4 text-[9px] font-bold uppercase tracking-[0.18em]">
@@ -1295,8 +1189,6 @@ function Products() {
                 </div>
 
               </div>
-
-              {/* MOBILE RATING */}
 
               <div className="p-5">
 
@@ -1343,8 +1235,6 @@ function Products() {
                 </div>
 
               </div>
-
-              {/* MOBILE DEAL */}
 
               <div className="p-5">
 

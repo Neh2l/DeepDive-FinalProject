@@ -16,13 +16,9 @@ const upload = require("../middlewares/upload.middleware");
 const productValidation = require("../validations/product.validation");
 const validation = require("../middlewares/validation.middleware");
 
-// Public
-
 router.get("/", getAllProducts);
 
 router.get("/:id", getProductById);
-
-// Admin only
 
 router.post(
     "/",

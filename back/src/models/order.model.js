@@ -2,20 +2,12 @@ const mongoose = require("mongoose");
 
 const orderSchema = new mongoose.Schema(
     {
-        /* =====================================================
-           USER
-        ===================================================== */
-
         user: {
             type: mongoose.Schema.Types.ObjectId,
             ref: "User",
             required: true,
         },
 
-
-        /* =====================================================
-           ORDER ITEMS
-        ===================================================== */
 
         items: [
             {
@@ -40,20 +32,12 @@ const orderSchema = new mongoose.Schema(
         ],
 
 
-        /* =====================================================
-           ORDER TOTAL
-        ===================================================== */
-
         total: {
             type: Number,
             required: true,
             min: 0,
         },
 
-
-        /* =====================================================
-           ORDER STATUS
-        ===================================================== */
 
         status: {
             type: String,
@@ -69,19 +53,11 @@ const orderSchema = new mongoose.Schema(
         },
 
 
-        /* =====================================================
-           SHIPPING ADDRESS
-        ===================================================== */
-
         shippingAddress: {
             type: String,
             required: true,
         },
 
-
-        /* =====================================================
-           PAYMENT METHOD
-        ===================================================== */
 
         paymentMethod: {
             type: String,
@@ -94,10 +70,6 @@ const orderSchema = new mongoose.Schema(
             required: true,
         },
 
-
-        /* =====================================================
-           PAYMENT STATUS
-        ===================================================== */
 
         paymentStatus: {
             type: String,
@@ -112,25 +84,11 @@ const orderSchema = new mongoose.Schema(
         },
 
 
-        /* =====================================================
-           PAYMOB ORDER ID
-
-           This connects our MongoDB Order
-           with the Paymob payment order.
-        ===================================================== */
-
         paymobOrderId: {
             type: String,
             default: null,
         },
 
-
-        /* =====================================================
-           PAYMOB TRANSACTION ID
-
-           We will save the transaction ID
-           after Paymob sends the payment callback.
-        ===================================================== */
 
         paymobTransactionId: {
             type: String,
@@ -138,10 +96,6 @@ const orderSchema = new mongoose.Schema(
         },
     },
 
-
-    /* =========================================================
-       TIMESTAMPS
-    ========================================================= */
 
     {
         timestamps: true,

@@ -25,16 +25,8 @@ function OrderDetails() {
   const [canceling, setCanceling] = useState(false);
   const [cancelError, setCancelError] = useState("");
 
-  // ==========================================
-  // Backend URL
-  // ==========================================
-
   const API_BASE_URL =
     "https://finalproject-team5.vercel.app";
-
-  // ==========================================
-  // Get Product Image
-  // ==========================================
 
   const getProductImage = (product) => {
     if (!product) {
@@ -94,10 +86,6 @@ function OrderDetails() {
     return `${API_BASE_URL}/${image}`;
   };
 
-  // ==========================================
-  // Get Product Name
-  // ==========================================
-
   const getProductName = (product) => {
     if (!product) {
       return "Product";
@@ -110,10 +98,6 @@ function OrderDetails() {
       "Product"
     );
   };
-
-  // ==========================================
-  // Fetch Order
-  // ==========================================
 
   useEffect(() => {
     const fetchOrder = async () => {
@@ -188,10 +172,6 @@ function OrderDetails() {
     }
   }, [id]);
 
-  // ==========================================
-  // Cancel Order
-  // ==========================================
-
   const handleCancelOrder = async () => {
     const confirmed = window.confirm(
       "Are you sure you want to cancel this order?"
@@ -247,10 +227,6 @@ function OrderDetails() {
     }
   };
 
-  // ==========================================
-  // Loading
-  // ==========================================
-
   if (loading) {
     return (
       <main className="min-h-screen bg-[#f5f5f3] px-5 py-16 dark:bg-[#111]">
@@ -264,10 +240,6 @@ function OrderDetails() {
       </main>
     );
   }
-
-  // ==========================================
-  // Error
-  // ==========================================
 
   if (error || !order) {
     return (
@@ -302,10 +274,6 @@ function OrderDetails() {
     );
   }
 
-  // ==========================================
-  // Order Information
-  // ==========================================
-
   const date = order.createdAt
     ? new Date(order.createdAt).toLocaleDateString(
         "en-US",
@@ -332,10 +300,6 @@ function OrderDetails() {
       total + Number(item.quantity || 0),
     0
   );
-
-  // ==========================================
-  // Status
-  // ==========================================
 
   const statusSteps = [
     {
@@ -373,15 +337,9 @@ function OrderDetails() {
   const canCancel =
     order.status === "Pending";
 
-  // ==========================================
-  // UI
-  // ==========================================
-
   return (
     <main className="min-h-screen bg-[#f5f5f3] text-[#111] dark:bg-[#111] dark:text-white">
       <div className="mx-auto max-w-[1500px] px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
-
-        {/* Back */}
 
         <Link
           to="/orders"
@@ -393,8 +351,6 @@ function OrderDetails() {
           />
           Back to Orders
         </Link>
-
-        {/* Header */}
 
         <div className="mb-9 flex flex-col gap-7 border-b border-[#deded9] pb-8 dark:border-[#292929] sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -441,13 +397,7 @@ function OrderDetails() {
 
         <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_370px] lg:items-start">
 
-          {/* ==========================================
-              LEFT
-          ========================================== */}
-
           <div className="space-y-7">
-
-            {/* Order Progress */}
 
             <section className="border border-[#deded9] bg-white dark:border-[#292929] dark:bg-[#181818]">
               <div className="border-b border-[#deded9] px-7 py-7 sm:px-9 sm:py-8 dark:border-[#292929]">
@@ -553,8 +503,6 @@ function OrderDetails() {
               </div>
             </section>
 
-            {/* Products */}
-
             <section className="border border-[#deded9] bg-white dark:border-[#292929] dark:bg-[#181818]">
               <div className="border-b border-[#deded9] px-7 py-7 sm:px-9 sm:py-8 dark:border-[#292929]">
                 <div className="flex items-center justify-between gap-5">
@@ -612,8 +560,6 @@ function OrderDetails() {
                         className="flex flex-col gap-5 px-7 py-7 sm:flex-row sm:items-center sm:px-9 sm:py-8"
                       >
 
-                        {/* Product Image */}
-
                         <div className="relative flex h-28 w-full shrink-0 items-center justify-center overflow-hidden bg-[#f6f6f4] dark:bg-[#222] sm:h-24 sm:w-24">
                           {productImage ? (
                             <img
@@ -664,8 +610,6 @@ function OrderDetails() {
                           )}
                         </div>
 
-                        {/* Product Information */}
-
                         <div className="min-w-0 flex-1">
                           <p className="mb-2 text-[9px] font-bold uppercase tracking-[0.18em] text-gray-400">
                             Product
@@ -684,8 +628,6 @@ function OrderDetails() {
                           </p>
                         </div>
 
-                        {/* Item Total */}
-
                         <div className="border-t border-[#eeeeea] pt-4 sm:min-w-[110px] sm:border-t-0 sm:pt-0 sm:text-right dark:border-[#292929]">
                           <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-gray-400">
                             Total
@@ -703,13 +645,7 @@ function OrderDetails() {
             </section>
           </div>
 
-          {/* ==========================================
-              RIGHT
-          ========================================== */}
-
           <aside className="space-y-7 lg:sticky lg:top-6">
-
-            {/* Summary */}
 
             <section className="border border-[#deded9] bg-white dark:border-[#292929] dark:bg-[#181818]">
               <div className="border-b border-[#deded9] px-7 py-7 sm:px-8 sm:py-8 dark:border-[#292929]">
@@ -772,8 +708,6 @@ function OrderDetails() {
               </div>
             </section>
 
-            {/* Delivery */}
-
             <section className="border border-[#deded9] bg-white dark:border-[#292929] dark:bg-[#181818]">
               <div className="border-b border-[#deded9] px-7 py-6 dark:border-[#292929]">
                 <div className="flex items-center gap-4">
@@ -801,8 +735,6 @@ function OrderDetails() {
               </div>
             </section>
 
-            {/* Payment */}
-
             <section className="border border-[#deded9] bg-white dark:border-[#292929] dark:bg-[#181818]">
               <div className="flex items-center gap-4 px-7 py-6 sm:px-8">
                 <div className="flex h-10 w-10 items-center justify-center border border-[#deded9] bg-[#f7f7f5] text-gray-600 dark:border-[#333] dark:bg-[#222] dark:text-gray-300">
@@ -825,8 +757,6 @@ function OrderDetails() {
               </div>
             </section>
 
-            {/* Cancel Error */}
-
             {cancelError && (
               <div className="border border-red-200 bg-red-50 px-5 py-4 dark:border-red-900/40 dark:bg-red-950/20">
                 <p className="text-xs font-bold leading-5 text-red-600 dark:text-red-400">
@@ -834,8 +764,6 @@ function OrderDetails() {
                 </p>
               </div>
             )}
-
-            {/* Cancel Order */}
 
             {canCancel && (
               <button
@@ -886,8 +814,6 @@ function OrderDetails() {
               </button>
             )}
 
-            {/* Security */}
-
             <div className="flex items-start gap-4 border border-[#deded9] bg-white px-6 py-5 dark:border-[#292929] dark:bg-[#181818]">
               <FiShield
                 size={18}
@@ -899,8 +825,6 @@ function OrderDetails() {
                 stored with Shoply.
               </p>
             </div>
-
-            {/* All Orders */}
 
             <Link
               to="/orders"

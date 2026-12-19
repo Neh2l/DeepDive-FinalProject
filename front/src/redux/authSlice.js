@@ -8,7 +8,6 @@ import {
   loginUser as loginUserApi,
 } from "../Apis/authApi";
 
-// REGISTER
 export const registerUser = createAsyncThunk(
   "auth/registerUser",
   async (userData, { rejectWithValue }) => {
@@ -24,7 +23,6 @@ export const registerUser = createAsyncThunk(
   }
 );
 
-// VERIFY EMAIL
 export const verifyEmail = createAsyncThunk(
   "auth/verifyEmail",
   async (verificationData, { rejectWithValue }) => {
@@ -40,7 +38,6 @@ export const verifyEmail = createAsyncThunk(
   }
 );
 
-// RESEND VERIFICATION CODE
 export const resendVerificationCode = createAsyncThunk(
   "auth/resendVerificationCode",
   async (email, { rejectWithValue }) => {
@@ -56,7 +53,6 @@ export const resendVerificationCode = createAsyncThunk(
   }
 );
 
-// LOGIN
 export const loginUser = createAsyncThunk(
   "auth/loginUser",
   async (userData, { rejectWithValue }) => {
@@ -120,10 +116,6 @@ const authSlice = createSlice({
   extraReducers: (builder) => {
     builder
 
-      // =========================
-      // REGISTER
-      // =========================
-
       .addCase(registerUser.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -133,7 +125,6 @@ const authSlice = createSlice({
         state.loading = false;
         state.error = null;
 
-        // User must verify email first
         state.user = null;
         state.token = null;
         state.isLoggedIn = false;
@@ -143,10 +134,6 @@ const authSlice = createSlice({
         state.loading = false;
         state.error = action.payload;
       })
-
-      // =========================
-      // VERIFY EMAIL
-      // =========================
 
       .addCase(verifyEmail.pending, (state) => {
         state.loading = true;
@@ -177,10 +164,6 @@ const authSlice = createSlice({
         state.error = action.payload;
       })
 
-      // =========================
-      // RESEND VERIFICATION CODE
-      // =========================
-
       .addCase(resendVerificationCode.pending, (state) => {
         state.error = null;
       })
@@ -192,10 +175,6 @@ const authSlice = createSlice({
       .addCase(resendVerificationCode.rejected, (state, action) => {
         state.error = action.payload;
       })
-
-      // =========================
-      // LOGIN
-      // =========================
 
       .addCase(loginUser.pending, (state) => {
         state.loading = true;

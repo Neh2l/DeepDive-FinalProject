@@ -24,10 +24,6 @@ function Checkout() {
 
   const items = useSelector((state) => state.cart.items);
 
-  /* =========================================================
-     FORM
-  ========================================================= */
-
   const [formData, setFormData] = useState({
     fullName: "",
     phone: "",
@@ -35,17 +31,9 @@ function Checkout() {
     address: "",
   });
 
-  /* =========================================================
-     PAYMENT METHOD
-  ========================================================= */
-
   const [paymentMethod, setPaymentMethod] = useState("COD");
 
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  /* =========================================================
-     TOTALS
-  ========================================================= */
 
   const subtotal = items.reduce(
     (total, item) =>
@@ -57,10 +45,6 @@ function Checkout() {
 
   const total = subtotal + delivery;
 
-  /* =========================================================
-     HANDLE INPUT
-  ========================================================= */
-
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -70,15 +54,7 @@ function Checkout() {
     }));
   };
 
-  /* =========================================================
-     CREATE ORDER + PAYMENT
-  ========================================================= */
-
   const handleConfirmOrder = async () => {
-    /* ---------------------------------------------------------
-       VALIDATION
-    --------------------------------------------------------- */
-
     if (
       !formData.fullName.trim() ||
       !formData.phone.trim() ||
@@ -97,10 +73,6 @@ function Checkout() {
     setIsSubmitting(true);
 
     try {
-      /* -------------------------------------------------------
-         CREATE ORDER
-      ------------------------------------------------------- */
-
       const orderData = {
         items: items.map((item) => ({
           productId: item.id,
@@ -140,10 +112,6 @@ function Checkout() {
         );
       }
 
-      /* =======================================================
-         CASH ON DELIVERY
-      ======================================================= */
-
       if (paymentMethod === "COD") {
         dispatch(clearCart());
 
@@ -153,10 +121,6 @@ function Checkout() {
 
         return;
       }
-
-      /* =======================================================
-         PAYMOB
-      ======================================================= */
 
       if (paymentMethod === "Paymob") {
         const paymentData = {
@@ -221,11 +185,6 @@ function Checkout() {
           paymentResponse
         );
 
-        /* 
-         * The backend will return the
-         * Paymob Unified Checkout URL.
-         */
-
         if (
           !paymentResponse?.checkoutUrl
         ) {
@@ -234,24 +193,10 @@ function Checkout() {
           );
         }
 
-        /* =====================================================
-           SAVE ORDER ID BEFORE LEAVING OUR WEBSITE
-           
-           PaymentResult.jsx will use this ID after
-           Paymob redirects the customer back.
-        ===================================================== */
-
         sessionStorage.setItem(
           "pendingOrderId",
           createdOrder._id
         );
-
-        /*
-         * Do NOT clear the cart yet.
-         *
-         * The payment is not completed
-         * at this point.
-         */
 
         window.location.href =
           paymentResponse.checkoutUrl;
@@ -278,10 +223,6 @@ function Checkout() {
       setIsSubmitting(false);
     }
   };
-
-  /* =========================================================
-     EMPTY CART
-  ========================================================= */
 
   if (items.length === 0) {
     return (
@@ -342,17 +283,9 @@ function Checkout() {
     );
   }
 
-  /* =========================================================
-     MAIN CHECKOUT
-  ========================================================= */
-
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#f5f5f3] text-[#111] dark:bg-[#111] dark:text-white">
       <div className="mx-auto max-w-[1450px] px-5 py-7 sm:px-8 sm:py-10 lg:px-12 xl:px-16">
-
-        {/* =====================================================
-            HEADER
-        ===================================================== */}
 
         <header className="mb-10 border-b border-[#deded9] pb-7 dark:border-[#292929] sm:mb-12 sm:pb-8">
           <Link
@@ -387,15 +320,7 @@ function Checkout() {
 
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_390px] xl:gap-16">
 
-          {/* ===================================================
-              LEFT
-          =================================================== */}
-
           <div className="min-w-0">
-
-            {/* =================================================
-                DELIVERY
-            ================================================= */}
 
             <section className="border-b border-[#deded9] pb-9 dark:border-[#292929] sm:pb-11">
               <div className="mb-7 flex items-start justify-between gap-5">
@@ -422,8 +347,6 @@ function Checkout() {
 
               <div className="grid gap-x-7 gap-y-6 sm:grid-cols-2">
 
-                {/* Full Name */}
-
                 <div className="min-w-0">
                   <label className="mb-2.5 block text-[9px] font-black uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
                     Full Name
@@ -445,8 +368,6 @@ function Checkout() {
                     />
                   </div>
                 </div>
-
-                {/* Phone */}
 
                 <div className="min-w-0">
                   <label className="mb-2.5 block text-[9px] font-black uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
@@ -470,8 +391,6 @@ function Checkout() {
                   </div>
                 </div>
 
-                {/* City */}
-
                 <div className="min-w-0">
                   <label className="mb-2.5 block text-[9px] font-black uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
                     City
@@ -486,8 +405,6 @@ function Checkout() {
                     className="w-full border-b border-[#cfcfc9] bg-transparent py-3 text-sm font-medium outline-none transition-colors placeholder:text-gray-400 focus:border-black dark:border-[#3a3a3a] dark:text-white dark:focus:border-white"
                   />
                 </div>
-
-                {/* Address */}
 
                 <div className="min-w-0">
                   <label className="mb-2.5 block text-[9px] font-black uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
@@ -505,10 +422,6 @@ function Checkout() {
                 </div>
               </div>
             </section>
-
-            {/* =================================================
-                PAYMENT METHOD
-            ================================================= */}
 
             <section className="border-b border-[#deded9] py-9 dark:border-[#292929] sm:py-11">
               <div className="mb-7 flex items-start gap-4">
@@ -532,10 +445,6 @@ function Checkout() {
               </div>
 
               <div className="space-y-3">
-
-                {/* =================================================
-                    COD
-                ================================================= */}
 
                 <button
                   type="button"
@@ -585,10 +494,6 @@ function Checkout() {
                     </div>
                   </div>
                 </button>
-
-                {/* =================================================
-                    PAYMOB
-                ================================================= */}
 
                 <button
                   type="button"
@@ -661,10 +566,6 @@ function Checkout() {
               </div>
             </section>
 
-            {/* =================================================
-                SECURITY
-            ================================================= */}
-
             <div className="flex items-center gap-3 py-6">
               <FiShield
                 size={17}
@@ -678,14 +579,8 @@ function Checkout() {
             </div>
           </div>
 
-          {/* ===================================================
-              RIGHT — ORDER SUMMARY
-          =================================================== */}
-
           <aside className="min-w-0 lg:sticky lg:top-7">
             <div className="border border-[#deded9] bg-white dark:border-[#292929] dark:bg-[#181818]">
-
-              {/* Header */}
 
               <div className="border-b border-[#e2e2dd] px-5 py-5 dark:border-[#292929] sm:px-6 sm:py-6">
                 <div className="flex items-end justify-between gap-4">
@@ -707,8 +602,6 @@ function Checkout() {
                   </span>
                 </div>
               </div>
-
-              {/* Items */}
 
               <div className="max-h-[330px] space-y-5 overflow-y-auto px-5 py-5 sm:px-6">
                 {items.map((item) => (
@@ -753,8 +646,6 @@ function Checkout() {
                   </div>
                 ))}
               </div>
-
-              {/* Summary */}
 
               <div className="border-t border-[#e2e2dd] px-5 py-6 dark:border-[#292929] sm:px-6">
                 <div className="space-y-4">
@@ -803,8 +694,6 @@ function Checkout() {
                     </span>
                   </div>
                 </div>
-
-                {/* Button */}
 
                 <button
                   type="button"

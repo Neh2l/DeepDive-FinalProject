@@ -27,8 +27,6 @@ const getProfile = async (req, res) => {
   }
 };
 
-// Update Profile
-
 const updateProfile = async (req, res) => {
   try {
     const { name, email } = req.body;
@@ -101,8 +99,6 @@ const updateProfile = async (req, res) => {
     });
   }
 };
-
-// Get All Users
 
 const getAllUsers = async (req, res) => {
   try {

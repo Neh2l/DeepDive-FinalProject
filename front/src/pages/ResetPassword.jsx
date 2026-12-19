@@ -58,16 +58,11 @@ function ResetPassword() {
     }
   };
 
-  /* =========================
-     SUCCESS STATE
-  ========================= */
-
   if (success) {
     return (
       <main className="min-h-screen bg-[#f5f5f3] px-5 py-10 dark:bg-[#111] sm:px-8 sm:py-14">
         <div className="mx-auto flex min-h-[85vh] max-w-[500px] items-center justify-center">
           <div className="w-full">
-            {/* SHOPLY LOGO */}
             <div className="mb-8 flex justify-center">
               <Link to="/" className="group flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center bg-[#ffd600] transition-transform duration-300 group-hover:scale-105">
@@ -82,7 +77,6 @@ function ResetPassword() {
               </Link>
             </div>
 
-            {/* SUCCESS */}
             <div className="border border-gray-200 bg-white dark:border-[#2a2a2a] dark:bg-[#171717]">
               <div className="h-1.5 w-full bg-[#ffd600]" />
 
@@ -132,15 +126,10 @@ function ResetPassword() {
     );
   }
 
-  /* =========================
-     RESET PASSWORD
-  ========================= */
-
   return (
     <main className="min-h-screen bg-[#f5f5f3] px-5 py-10 dark:bg-[#111] sm:px-8 sm:py-14">
       <div className="mx-auto flex min-h-[85vh] max-w-[500px] items-center justify-center">
         <div className="w-full">
-          {/* SHOPLY LOGO */}
           <div className="mb-8 flex justify-center">
             <Link to="/" className="group flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center bg-[#ffd600] transition-transform duration-300 group-hover:scale-105">
@@ -155,12 +144,10 @@ function ResetPassword() {
             </Link>
           </div>
 
-          {/* MAIN CARD */}
           <div className="border border-gray-200 bg-white dark:border-[#2a2a2a] dark:bg-[#171717]">
             <div className="h-1.5 w-full bg-[#ffd600]" />
 
             <div className="px-7 py-9 sm:px-10 sm:py-11">
-              {/* HEADER */}
               <div className="mb-9 text-center">
                 <div className="mx-auto flex h-14 w-14 items-center justify-center bg-[#fff4b8] text-gray-950 dark:bg-[#ffd600]/15 dark:text-[#ffd600]">
                   <FiLock size={25} strokeWidth={2.2} />
@@ -180,9 +167,7 @@ function ResetPassword() {
                 </p>
               </div>
 
-              {/* FORM */}
               <form onSubmit={handleSubmit} className="space-y-6">
-                {/* NEW PASSWORD */}
                 <div>
                   <label className="mb-2.5 block text-[10px] font-black uppercase tracking-[0.15em] text-gray-700 dark:text-gray-300">
                     New password
@@ -219,7 +204,6 @@ function ResetPassword() {
                   </div>
                 </div>
 
-                {/* CONFIRM PASSWORD */}
                 <div>
                   <label className="mb-2.5 block text-[10px] font-black uppercase tracking-[0.15em] text-gray-700 dark:text-gray-300">
                     Confirm password
@@ -262,7 +246,6 @@ function ResetPassword() {
                   </div>
                 </div>
 
-                {/* PASSWORD INFO */}
                 <div className="border border-gray-200 bg-[#f7f7f5] px-4 py-4 dark:border-[#303030] dark:bg-[#151515]">
                   <div className="flex gap-3">
                     <FiShield
@@ -283,7 +266,6 @@ function ResetPassword() {
                   </div>
                 </div>
 
-                {/* SUBMIT */}
                 <button
                   type="submit"
                   disabled={loading}
@@ -307,7 +289,6 @@ function ResetPassword() {
                 </button>
               </form>
 
-              {/* BACK TO LOGIN */}
               <Link
                 to="/login"
                 className="mt-7 flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.08em] text-gray-500 transition hover:text-gray-950 dark:text-gray-400 dark:hover:text-white"
@@ -316,7 +297,6 @@ function ResetPassword() {
                 Back to Login
               </Link>
 
-              {/* SECURITY */}
               <div className="mt-7 flex items-center justify-center gap-2 border-t border-gray-100 pt-6 text-[10px] font-bold uppercase tracking-[0.08em] text-gray-400 dark:border-[#2a2a2a]">
                 <FiShield size={14} />
                 Secure password recovery powered by Shoply

@@ -45,9 +45,6 @@ function ForgotPassword() {
       <div className="mx-auto flex min-h-screen w-full max-w-[1500px] items-center justify-center px-5 py-10 sm:px-8 lg:px-12">
         <div className="w-full max-w-[500px]">
 
-          {/* =========================
-              SHOPLY LOGO
-          ========================= */}
           <div className="mb-8 flex justify-center">
             <Link
               to="/"
@@ -63,21 +60,14 @@ function ForgotPassword() {
             </Link>
           </div>
 
-          {/* =========================
-              MAIN CONTAINER
-          ========================= */}
           <div className="border border-[#deded9] bg-white dark:border-[#292929] dark:bg-[#181818]">
 
-            {/* Yellow top line */}
             <div className="h-1 w-full bg-[#ffd600]" />
 
             <div className="px-6 py-9 sm:px-10 sm:py-11">
 
               {!sent ? (
                 <>
-                  {/* =========================
-                      HEADER
-                  ========================= */}
                   <div className="text-center">
 
                     <div className="mx-auto flex h-14 w-14 items-center justify-center border border-[#deded9] bg-[#fafaf8] text-gray-800 dark:border-[#333] dark:bg-[#222] dark:text-[#ffd600]">
@@ -101,9 +91,6 @@ function ForgotPassword() {
                     </p>
                   </div>
 
-                  {/* =========================
-                      FORM
-                  ========================= */}
                   <form
                     onSubmit={handleSubmit}
                     className="mt-9 space-y-6"
@@ -154,9 +141,6 @@ function ForgotPassword() {
                       </div>
                     </div>
 
-                    {/* =========================
-                        SUBMIT BUTTON
-                    ========================= */}
                     <button
                       type="submit"
                       disabled={loading}
@@ -201,9 +185,6 @@ function ForgotPassword() {
                     </button>
                   </form>
 
-                  {/* =========================
-                      BACK TO LOGIN
-                  ========================= */}
                   <Link
                     to="/login"
                     className="
@@ -228,9 +209,6 @@ function ForgotPassword() {
                     Back to Login
                   </Link>
 
-                  {/* =========================
-                      SECURITY NOTE
-                  ========================= */}
                   <div className="mt-8 flex items-center justify-center gap-2 border-t border-[#deded9] pt-6 text-[10px] text-gray-400 dark:border-[#292929]">
                     <FiShield size={14} />
 
@@ -240,9 +218,6 @@ function ForgotPassword() {
                   </div>
                 </>
               ) : (
-                /* =========================
-                   SUCCESS STATE
-                ========================= */
                 <div className="py-3 text-center">
 
                   <div className="mx-auto flex h-16 w-16 items-center justify-center border border-green-200 bg-green-50 text-green-600 dark:border-green-900/40 dark:bg-green-900/10 dark:text-green-400">
@@ -265,7 +240,6 @@ function ForgotPassword() {
                     sent you a secure password reset link.
                   </p>
 
-                  {/* Email info */}
                   <div className="mt-7 border border-[#deded9] bg-[#f8f8f6] px-5 py-5 text-left dark:border-[#292929] dark:bg-[#202020]">
                     <div className="flex gap-4">
                       <FiMail
@@ -281,7 +255,6 @@ function ForgotPassword() {
                     </div>
                   </div>
 
-                  {/* Back to login */}
                   <Link
                     to="/login"
                     className="
@@ -318,7 +291,6 @@ function ForgotPassword() {
             </div>
           </div>
 
-          {/* Bottom brand line */}
           <div className="mt-7 flex items-center justify-center gap-3 text-[9px] font-bold uppercase tracking-[0.2em] text-gray-400">
             <span className="h-px w-8 bg-[#d8d8d3] dark:bg-[#292929]" />
             Shoply

@@ -41,10 +41,6 @@ function Wishlist() {
         dark:text-white
       "
     >
-      {/* =====================================================
-          HEADER
-      ====================================================== */}
-
       <section
         className="
           border-b
@@ -69,8 +65,6 @@ function Wishlist() {
             xl:px-12
           "
         >
-          {/* BACK */}
-
           <Link
             to="/products"
             className="
@@ -103,8 +97,6 @@ function Wishlist() {
             Continue shopping
           </Link>
 
-          {/* HEADER CONTENT */}
-
           <div
             className="
               flex
@@ -117,8 +109,6 @@ function Wishlist() {
             "
           >
             <div>
-              {/* EYEBROW */}
-
               <div className="mb-4 flex items-center gap-2.5">
                 <span
                   className="
@@ -142,8 +132,6 @@ function Wishlist() {
                 </span>
               </div>
 
-              {/* TITLE */}
-
               <h1
                 className="
                   text-[34px]
@@ -160,8 +148,6 @@ function Wishlist() {
                 Wishlist
               </h1>
 
-              {/* DESCRIPTION */}
-
               <p
                 className="
                   mt-4
@@ -177,8 +163,6 @@ function Wishlist() {
                 you're ready.
               </p>
             </div>
-
-            {/* WISHLIST COUNT */}
 
             {wishlistItems.length > 0 && (
               <div
@@ -246,10 +230,6 @@ function Wishlist() {
         </div>
       </section>
 
-      {/* =====================================================
-          CONTENT
-      ====================================================== */}
-
       <section
         className="
           mx-auto
@@ -269,10 +249,6 @@ function Wishlist() {
           <EmptyWishlist />
         ) : (
           <>
-            {/* =================================================
-                TOOLBAR
-            ================================================== */}
-
             <div
               className="
                 mb-8
@@ -338,8 +314,6 @@ function Wishlist() {
                 </p>
               </div>
 
-              {/* DISCOVER MORE */}
-
               <Link
                 to="/products"
                 className="
@@ -372,10 +346,6 @@ function Wishlist() {
                 />
               </Link>
             </div>
-
-            {/* =================================================
-                PRODUCTS CATALOGUE
-            ================================================== */}
 
             <div
               className="
@@ -426,10 +396,6 @@ function Wishlist() {
               </div>
             </div>
 
-            {/* =================================================
-                SERVICE FEATURES
-            ================================================== */}
-
             <div
               className="
                 mt-12
@@ -470,10 +436,6 @@ function Wishlist() {
   );
 }
 
-/* =====================================================
-   WISHLIST CARD
-===================================================== */
-
 function WishlistCard({
   product,
   onMoveToCart,
@@ -500,10 +462,6 @@ function WishlistCard({
         dark:bg-[#191919]
       "
     >
-      {/* =================================================
-          PRODUCT IMAGE
-      ================================================== */}
-
       <div
         className="
           relative
@@ -543,8 +501,6 @@ function WishlistCard({
           />
         </Link>
 
-        {/* DISCOUNT */}
-
         {discount > 0 && (
           <span
             className="
@@ -564,8 +520,6 @@ function WishlistCard({
             -{discount}%
           </span>
         )}
-
-        {/* REMOVE */}
 
         <button
           type="button"
@@ -604,8 +558,6 @@ function WishlistCard({
           <FiTrash2 size={14} />
         </button>
 
-        {/* QUICK VIEW */}
-
         <Link
           to={`/products/${product.id}`}
           className="
@@ -641,13 +593,7 @@ function WishlistCard({
         </Link>
       </div>
 
-      {/* =================================================
-          PRODUCT INFO
-      ================================================== */}
-
       <div className="px-1 pb-5 pt-4">
-        {/* CATEGORY */}
-
         <p
           className="
             mb-1.5
@@ -662,8 +608,6 @@ function WishlistCard({
         >
           {product.category}
         </p>
-
-        {/* TITLE */}
 
         <Link
           to={`/products/${product.id}`}
@@ -687,8 +631,6 @@ function WishlistCard({
             {product.title}
           </h2>
         </Link>
-
-        {/* RATING */}
 
         <div className="mt-2.5 flex items-center gap-2">
           <div className="flex items-center gap-1">
@@ -724,8 +666,6 @@ function WishlistCard({
           </span>
         </div>
 
-        {/* PRICE */}
-
         <div className="mt-3 flex items-baseline gap-2">
           <span
             className="
@@ -754,11 +694,7 @@ function WishlistCard({
           )}
         </div>
 
-        {/* ACTIONS */}
-
         <div className="mt-4 flex gap-2">
-          {/* MOVE TO CART */}
-
           <button
             type="button"
             onClick={() =>
@@ -812,8 +748,6 @@ function WishlistCard({
             </span>
           </button>
 
-          {/* DETAILS */}
-
           <Link
             to={`/products/${product.id}`}
             aria-label="View product details"
@@ -851,10 +785,6 @@ function WishlistCard({
   );
 }
 
-/* =====================================================
-   EMPTY WISHLIST
-===================================================== */
-
 function EmptyWishlist() {
   return (
     <div
@@ -881,8 +811,6 @@ function EmptyWishlist() {
           text-center
         "
       >
-        {/* TOP ACCENT */}
-
         <div
           className="
             absolute
@@ -893,8 +821,6 @@ function EmptyWishlist() {
             bg-[#ffd814]
           "
         />
-
-        {/* SUBTLE BACKGROUND */}
 
         <div
           className="
@@ -928,8 +854,6 @@ function EmptyWishlist() {
           "
         />
 
-        {/* ICON */}
-
         <div
           className="
             relative
@@ -955,8 +879,6 @@ function EmptyWishlist() {
           />
         </div>
 
-        {/* EYEBROW */}
-
         <span
           className="
             text-[9px]
@@ -968,8 +890,6 @@ function EmptyWishlist() {
         >
           Saved for later
         </span>
-
-        {/* TITLE */}
 
         <h2
           className="
@@ -987,8 +907,6 @@ function EmptyWishlist() {
           Your wishlist is waiting
         </h2>
 
-        {/* DESCRIPTION */}
-
         <p
           className="
             mt-4
@@ -1002,8 +920,6 @@ function EmptyWishlist() {
           Save the products you love and keep
           them ready for your next shopping trip.
         </p>
-
-        {/* CTA */}
 
         <Link
           to="/products"
@@ -1049,8 +965,6 @@ function EmptyWishlist() {
             "
           />
         </Link>
-
-        {/* BOTTOM INFO */}
 
         <div
           className="
@@ -1128,10 +1042,6 @@ function EmptyWishlist() {
     </div>
   );
 }
-
-/* =====================================================
-   SERVICE FEATURE
-===================================================== */
 
 function ServiceFeature({
   icon,

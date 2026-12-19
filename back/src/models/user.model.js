@@ -44,10 +44,6 @@ const userSchema = new mongoose.Schema(
       type: Date
     },
 
-    // ==========================================
-    // FORGOT PASSWORD
-    // ==========================================
-
     resetPasswordToken: {
       type: String
     },

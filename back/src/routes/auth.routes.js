@@ -29,11 +29,7 @@ router.post("/verify-email", verifyEmail);
 
 router.post("/login", login);
 
-// Forgot Password
-
 router.post("/forgot-password", forgotPassword);
-
-// Reset Password
 
 router.post("/reset-password/:token", resetPassword);
 

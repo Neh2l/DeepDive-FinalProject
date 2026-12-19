@@ -14,7 +14,6 @@ export const verifyEmail = async (verificationData) => {
   return response.data;
 };
 
-// RESEND VERIFICATION CODE
 export const resendVerificationCode = async (email) => {
   const response = await axiosInstance.post(
     "/auth/resend-verification",

@@ -19,8 +19,6 @@ const orderValidation = require("../validations/order.validation");
 
 const validation = require("../middlewares/validation.middleware");
 
-// Buyer
-
 router.post(
     "/",
     orderValidation,
@@ -34,8 +32,6 @@ router.get("/my-orders", authMiddleware, getMyOrders);
 router.get("/:id", authMiddleware, getOrderById);
 
 router.patch("/:id/cancel", authMiddleware, cancelOrder);
-
-// Admin
 
 router.get(
     "/",

@@ -10,20 +10,12 @@ const authMiddleware = require("../middlewares/auth.middleware");
 const router = express.Router();
 
 
-/* =========================================================
-   CREATE PAYMENT INTENTION
-========================================================= */
-
 router.post(
     "/create-intention",
     authMiddleware,
     createPaymentIntention
 );
 
-
-/* =========================================================
-   PAYMOB WEBHOOK
-========================================================= */
 
 router.post(
     "/webhook",

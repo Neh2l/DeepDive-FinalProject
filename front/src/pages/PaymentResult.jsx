@@ -25,21 +25,10 @@ function PaymentResult() {
   const [order, setOrder] = useState(null);
   const [errorMessage, setErrorMessage] = useState("");
 
-  /*
-   * Paymob may return parameters in the URL.
-   * We mainly need the local order ID.
-   *
-   * If Paymob does not return our order ID directly,
-   * we use the one saved before redirecting to Paymob.
-   */
   const orderId =
     searchParams.get("orderId") ||
     searchParams.get("merchant_order_id") ||
     sessionStorage.getItem("pendingOrderId");
-
-  /* =========================================================
-     CHECK ORDER STATUS
-  ========================================================= */
 
   useEffect(() => {
     let intervalId;
@@ -66,10 +55,6 @@ function PaymentResult() {
         if (currentOrder?.paymentStatus === "Paid") {
           setStatus("success");
 
-          /*
-           * Payment is confirmed by the backend webhook.
-           * Now it is safe to clear the cart.
-           */
           dispatch(clearCart());
 
           sessionStorage.removeItem("pendingOrderId");
@@ -91,10 +76,6 @@ function PaymentResult() {
           return;
         }
 
-        /*
-         * Payment is still pending.
-         * Paymob webhook may need a few seconds to arrive.
-         */
         setStatus("pending");
       } catch (error) {
         console.error("PAYMENT RESULT ERROR:", error);
@@ -110,10 +91,6 @@ function PaymentResult() {
 
     checkPaymentStatus();
 
-    /*
-     * Check again every 3 seconds while payment
-     * is still being processed.
-     */
     intervalId = setInterval(() => {
       checkPaymentStatus();
     }, 3000);
@@ -123,17 +100,9 @@ function PaymentResult() {
     };
   }, [orderId, dispatch]);
 
-  /* =========================================================
-     FORMAT ORDER ID
-  ========================================================= */
-
   const shortOrderId = order?._id
     ? `#${order._id.slice(-8).toUpperCase()}`
     : "—";
-
-  /* =========================================================
-     CHECKING
-  ========================================================= */
 
   if (status === "checking") {
     return (
@@ -173,22 +142,15 @@ function PaymentResult() {
     );
   }
 
-  /* =========================================================
-     SUCCESS
-  ========================================================= */
-
   if (status === "success") {
     return (
       <main className="min-h-screen overflow-hidden bg-[#f5f5f3] px-5 py-8 dark:bg-[#111] sm:px-8 sm:py-14">
         <div className="mx-auto max-w-[1100px]">
           <div className="border border-gray-200 bg-white dark:border-[#2a2a2a] dark:bg-[#171717]">
-            {/* TOP ACCENT */}
             <div className="h-1.5 w-full bg-[#ffd600]" />
 
             <div className="grid lg:grid-cols-[1.15fr_0.85fr]">
-              {/* MAIN CONTENT */}
               <div className="px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
-                {/* SUCCESS ICON */}
                 <div className="flex h-16 w-16 items-center justify-center bg-green-500 text-white">
                   <FiCheck size={31} strokeWidth={3} />
                 </div>
@@ -208,7 +170,6 @@ function PaymentResult() {
                   confirmed. We’ll take care of the rest.
                 </p>
 
-                {/* ORDER INFO */}
                 <div className="mt-10 grid max-w-xl grid-cols-1 border-y border-gray-200 sm:grid-cols-2 dark:border-[#303030]">
                   <div className="border-b border-gray-200 px-1 py-5 sm:border-b-0 sm:border-r sm:pr-7 dark:border-[#303030]">
                     <p className="text-[9px] font-black uppercase tracking-[0.2em] text-gray-400">
@@ -235,7 +196,6 @@ function PaymentResult() {
                   </div>
                 </div>
 
-                {/* TOTAL */}
                 {order?.total !== undefined && (
                   <div className="mt-7 flex items-center justify-between border border-gray-200 bg-[#111] px-5 py-5 text-white dark:border-[#303030] dark:bg-white dark:text-black">
                     <span className="text-[10px] font-black uppercase tracking-[0.18em] opacity-60">
@@ -248,7 +208,6 @@ function PaymentResult() {
                   </div>
                 )}
 
-                {/* BUTTONS */}
                 <div className="mt-9 flex max-w-xl flex-col gap-3 sm:flex-row">
                   <Link
                     to={
@@ -272,7 +231,6 @@ function PaymentResult() {
                 </div>
               </div>
 
-              {/* SIDE PANEL */}
               <div className="border-t border-gray-200 bg-[#f7f7f5] dark:border-[#2a2a2a] dark:bg-[#141414] lg:border-l lg:border-t-0">
                 <div className="flex h-full flex-col justify-between px-6 py-9 sm:px-9 sm:py-11">
                   <div>
@@ -355,10 +313,6 @@ function PaymentResult() {
     );
   }
 
-  /* =========================================================
-     PENDING
-  ========================================================= */
-
   if (status === "pending") {
     return (
       <main className="min-h-screen bg-[#f5f5f3] px-5 py-10 dark:bg-[#111] sm:px-8 sm:py-16">
@@ -411,10 +365,6 @@ function PaymentResult() {
       </main>
     );
   }
-
-  /* =========================================================
-     FAILED
-  ========================================================= */
 
   if (status === "failed") {
     return (
@@ -469,10 +419,6 @@ function PaymentResult() {
       </main>
     );
   }
-
-  /* =========================================================
-     ERROR
-  ========================================================= */
 
   return (
     <main className="min-h-screen bg-[#f5f5f3] px-5 py-10 dark:bg-[#111] sm:px-8 sm:py-16">

@@ -36,10 +36,6 @@ function VerifyEmail() {
   const [success, setSuccess] = useState(false);
   const [countdown, setCountdown] = useState(60);
 
-  /* =========================
-     COUNTDOWN
-  ========================= */
-
   useEffect(() => {
     if (countdown <= 0) return;
 
@@ -50,17 +46,9 @@ function VerifyEmail() {
     return () => clearInterval(timer);
   }, [countdown]);
 
-  /* =========================
-     AUTO FOCUS
-  ========================= */
-
   useEffect(() => {
     inputRefs.current[0]?.focus();
   }, []);
-
-  /* =========================
-     HANDLE INPUT
-  ========================= */
 
   const handleChange = (index, value) => {
     if (!/^\d*$/.test(value)) return;
@@ -76,10 +64,6 @@ function VerifyEmail() {
     }
   };
 
-  /* =========================
-     HANDLE KEY DOWN
-  ========================= */
-
   const handleKeyDown = (e, index) => {
     if (e.key === "Backspace" && !code[index] && index > 0) {
       inputRefs.current[index - 1]?.focus();
@@ -93,10 +77,6 @@ function VerifyEmail() {
       inputRefs.current[index + 1]?.focus();
     }
   };
-
-  /* =========================
-     HANDLE PASTE
-  ========================= */
 
   const handlePaste = (e) => {
     e.preventDefault();
@@ -120,10 +100,6 @@ function VerifyEmail() {
 
     inputRefs.current[nextIndex]?.focus();
   };
-
-  /* =========================
-     VERIFY EMAIL
-  ========================= */
 
   const handleVerify = async (e) => {
     e.preventDefault();
@@ -173,10 +149,6 @@ function VerifyEmail() {
     }
   };
 
-  /* =========================
-     RESEND CODE
-  ========================= */
-
   const handleResend = async () => {
     if (!email) {
       toast.error("Email address is missing.");
@@ -217,10 +189,6 @@ function VerifyEmail() {
       setResending(false);
     }
   };
-
-  /* =========================
-     SUCCESS STATE
-  ========================= */
 
   if (success) {
     return (
@@ -284,10 +252,6 @@ function VerifyEmail() {
     );
   }
 
-  /* =========================
-     MAIN PAGE
-  ========================= */
-
   return (
     <main className="min-h-screen bg-[#f5f5f3] px-5 py-10 dark:bg-[#111] sm:px-8 sm:py-14">
 
@@ -295,7 +259,6 @@ function VerifyEmail() {
 
         <div className="w-full">
 
-          {/* SHOPLY LOGO */}
           <div className="mb-8 flex justify-center">
             <Link
               to="/"

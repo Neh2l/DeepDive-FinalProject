@@ -3,10 +3,6 @@ const Product = require("../models/productModel");
 const User = require("../models/user.model");
 
 
-/* =========================================================
-   CREATE ORDER - BUYER
-========================================================= */
-
 const createOrder = async (req, res) => {
     try {
         const userId = req.user.id;
@@ -17,10 +13,6 @@ const createOrder = async (req, res) => {
             paymentMethod
         } = req.body;
 
-
-        /* =====================================================
-           VALIDATION
-        ===================================================== */
 
         if (!items || !Array.isArray(items) || items.length === 0) {
             return res.status(400).json({
@@ -43,10 +35,6 @@ const createOrder = async (req, res) => {
         }
 
 
-        /* =====================================================
-           PAYMENT METHOD
-        ===================================================== */
-
         const allowedPaymentMethods = [
             "COD",
             "Paymob"
@@ -58,10 +46,6 @@ const createOrder = async (req, res) => {
             });
         }
 
-
-        /* =====================================================
-           PREPARE ORDER ITEMS
-        ===================================================== */
 
         const orderItems = [];
 
@@ -118,27 +102,15 @@ const createOrder = async (req, res) => {
         }
 
 
-        /* =====================================================
-           DELIVERY FEE
-        ===================================================== */
-
         const delivery =
             subtotal >= 100
                 ? 0
                 : 5;
 
 
-        /* =====================================================
-           FINAL TOTAL
-        ===================================================== */
-
         const total =
             subtotal + delivery;
 
-
-        /* =====================================================
-           CREATE ORDER
-        ===================================================== */
 
         const order = await Order.create({
             user: userId,
@@ -161,17 +133,6 @@ const createOrder = async (req, res) => {
         });
 
 
-        /* =====================================================
-           DECREASE STOCK
-
-           COD:
-           Decrease stock immediately.
-
-           Paymob:
-           Do NOT decrease stock yet.
-           Stock will be handled after successful payment.
-        ===================================================== */
-
         if (paymentMethod === "COD") {
 
             for (const item of items) {
@@ -187,10 +148,6 @@ const createOrder = async (req, res) => {
             }
         }
 
-
-        /* =====================================================
-           RESPONSE
-        ===================================================== */
 
         return res.status(201).json({
             message: "Order created successfully",
@@ -214,10 +171,6 @@ const createOrder = async (req, res) => {
     }
 };
 
-
-/* =========================================================
-   GET MY ORDERS - BUYER
-========================================================= */
 
 const getMyOrders = async (req, res) => {
     try {
@@ -261,10 +214,6 @@ const getMyOrders = async (req, res) => {
 };
 
 
-/* =========================================================
-   GET ORDER BY ID - BUYER
-========================================================= */
-
 const getOrderById = async (req, res) => {
     try {
         const userId = req.user.id;
@@ -305,10 +254,6 @@ const getOrderById = async (req, res) => {
     }
 };
 
-
-/* =========================================================
-   CANCEL ORDER - BUYER
-========================================================= */
 
 const cancelOrder = async (req, res) => {
     try {
@@ -362,10 +307,6 @@ const cancelOrder = async (req, res) => {
 };
 
 
-/* =========================================================
-   GET ALL ORDERS - ADMIN
-========================================================= */
-
 const getAllOrders = async (req, res) => {
     try {
         const {
@@ -389,10 +330,6 @@ const getAllOrders = async (req, res) => {
         }
 
 
-        /* =====================================================
-           SEARCH BY ORDER ID
-        ===================================================== */
-
         if (
             search &&
             search.match(/^[0-9a-fA-F]{24}$/)
@@ -400,10 +337,6 @@ const getAllOrders = async (req, res) => {
             filter._id = search;
         }
 
-
-        /* =====================================================
-           SEARCH BY BUYER NAME
-        ===================================================== */
 
         if (
             search &&
@@ -431,27 +364,15 @@ const getAllOrders = async (req, res) => {
         }
 
 
-        /* =====================================================
-           TOTAL FILTERED ORDERS
-        ===================================================== */
-
         const total = await Order.countDocuments(
             filter
         );
 
 
-        /* =====================================================
-           PAGINATION
-        ===================================================== */
-
         const skip =
             (pageNumber - 1) *
             limitNumber;
 
-
-        /* =====================================================
-           GET ORDERS
-        ===================================================== */
 
         const orders = await Order.find(
             filter
@@ -493,20 +414,12 @@ const getAllOrders = async (req, res) => {
 };
 
 
-/* =========================================================
-   UPDATE ORDER STATUS - ADMIN
-========================================================= */
-
 const updateOrderStatus = async (req, res) => {
     try {
         const { id } = req.params;
 
         const { status } = req.body;
 
-
-        /* =====================================================
-           VALID STATUSES
-        ===================================================== */
 
         const allowedStatuses = [
             "Pending",
@@ -523,10 +436,6 @@ const updateOrderStatus = async (req, res) => {
         }
 
 
-        /* =====================================================
-           FIND ORDER
-        ===================================================== */
-
         const order = await Order.findById(id);
 
 
@@ -536,13 +445,6 @@ const updateOrderStatus = async (req, res) => {
             });
         }
 
-
-        /* =====================================================
-           PAYMOB PAYMENT CHECK
-
-           Paymob orders cannot be shipped
-           before successful payment.
-        ===================================================== */
 
         if (
             order.paymentMethod === "Paymob" &&
@@ -555,16 +457,8 @@ const updateOrderStatus = async (req, res) => {
         }
 
 
-        /* =====================================================
-           CURRENT STATUS
-        ===================================================== */
-
         const currentStatus = order.status;
 
-
-        /* =====================================================
-           PENDING
-        ===================================================== */
 
         if (currentStatus === "Pending") {
 
@@ -579,10 +473,6 @@ const updateOrderStatus = async (req, res) => {
         }
 
 
-        /* =====================================================
-           SHIPPED
-        ===================================================== */
-
         if (currentStatus === "Shipped") {
 
             if (status !== "Delivered") {
@@ -593,10 +483,6 @@ const updateOrderStatus = async (req, res) => {
         }
 
 
-        /* =====================================================
-           DELIVERED
-        ===================================================== */
-
         if (currentStatus === "Delivered") {
 
             return res.status(400).json({
@@ -605,10 +491,6 @@ const updateOrderStatus = async (req, res) => {
             });
         }
 
-
-        /* =====================================================
-           CANCELED
-        ===================================================== */
 
         if (currentStatus === "Canceled") {
 
@@ -619,19 +501,11 @@ const updateOrderStatus = async (req, res) => {
         }
 
 
-        /* =====================================================
-           UPDATE STATUS
-        ===================================================== */
-
         order.status = status;
 
 
         await order.save();
 
-
-        /* =====================================================
-           RESPONSE
-        ===================================================== */
 
         return res.status(200).json({
             message:
@@ -656,10 +530,6 @@ const updateOrderStatus = async (req, res) => {
     }
 };
 
-
-/* =========================================================
-   EXPORTS
-========================================================= */
 
 module.exports = {
     createOrder,

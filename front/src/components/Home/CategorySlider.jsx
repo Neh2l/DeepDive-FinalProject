@@ -71,19 +71,16 @@ function CategorySlider() {
   return (
     <section className="relative overflow-hidden bg-white py-20 dark:bg-[#111111] sm:py-24">
 
-      {/* ================= BACKGROUND DECOR ================= */}
       <div className="pointer-events-none absolute -left-40 top-20 h-72 w-72 rounded-full bg-[#ffd814]/10 blur-3xl" />
 
       <div className="pointer-events-none absolute -right-40 bottom-0 h-80 w-80 rounded-full bg-gray-100 blur-3xl dark:bg-[#1a1a1a]" />
 
       <div className="mx-auto max-w-[1600px] px-5 sm:px-8 lg:px-12 xl:px-16">
 
-        {/* ================= HEADER ================= */}
         <div className="mb-10 flex items-end justify-between">
 
           <div>
 
-            {/* Small Label */}
             <div className="mb-4 flex items-center gap-3">
 
               <span className="relative flex h-2 w-2">
@@ -97,7 +94,6 @@ function CategorySlider() {
 
             </div>
 
-            {/* Heading */}
             <div className="flex items-end gap-4">
 
               <h2 className="text-[30px] font-black leading-none tracking-[-0.055em] text-gray-950 dark:text-white sm:text-[40px] lg:text-[46px]">
@@ -116,7 +112,6 @@ function CategorySlider() {
 
           </div>
 
-          {/* ================= VIEW ALL ================= */}
           <button
             className="
               group
@@ -162,7 +157,6 @@ function CategorySlider() {
         </div>
 
 
-        {/* ================= SLIDER ================= */}
         <div className="group relative">
 
           <Swiper
@@ -220,7 +214,6 @@ function CategorySlider() {
 
                 <div className="group/category cursor-pointer">
 
-                  {/* ================= IMAGE CARD ================= */}
                   <div
                     className="
                       relative
@@ -238,7 +231,6 @@ function CategorySlider() {
                     "
                   >
 
-                    {/* IMAGE */}
                     <img
                       src={category.image}
                       alt={category.name}
@@ -253,7 +245,6 @@ function CategorySlider() {
                       "
                     />
 
-                    {/* DARK OVERLAY */}
                     <div
                       className="
                         absolute
@@ -269,7 +260,6 @@ function CategorySlider() {
                       "
                     />
 
-                    {/* TOP NUMBER */}
                     <div
                       className="
                         absolute
@@ -299,7 +289,6 @@ function CategorySlider() {
                       {String(category.id).padStart(2, "0")}
                     </div>
 
-                    {/* ARROW */}
                     <div
                       className="
                         absolute
@@ -327,7 +316,6 @@ function CategorySlider() {
                     </div>
 
 
-                    {/* ================= TEXT INSIDE IMAGE ================= */}
                     <div
                       className="
                         absolute
@@ -366,7 +354,6 @@ function CategorySlider() {
                         {category.name}
                       </h3>
 
-                      {/* Animated Line */}
                       <div className="mt-3 h-[2px] w-0 overflow-hidden rounded-full bg-[#ffd814] transition-all duration-700 group-hover/category:w-10" />
 
                     </div>
@@ -382,7 +369,6 @@ function CategorySlider() {
           </Swiper>
 
 
-          {/* ================= LEFT FADE ================= */}
           <div
             className="
               pointer-events-none
@@ -402,7 +388,6 @@ function CategorySlider() {
           />
 
 
-          {/* ================= RIGHT FADE ================= */}
           <div
             className="
               pointer-events-none
@@ -422,7 +407,6 @@ function CategorySlider() {
           />
 
 
-          {/* ================= LEFT ARROW ================= */}
           <button
             className="
               premium-category-prev
@@ -460,7 +444,6 @@ function CategorySlider() {
           </button>
 
 
-          {/* ================= RIGHT ARROW ================= */}
           <button
             className="
               premium-category-next
@@ -500,7 +483,6 @@ function CategorySlider() {
         </div>
 
 
-        {/* ================= MOBILE VIEW ALL ================= */}
         <button
           className="
             group

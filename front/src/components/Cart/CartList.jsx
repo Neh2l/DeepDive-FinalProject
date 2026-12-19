@@ -43,8 +43,6 @@ function CartList() {
 
   return (
     <div className="px-5 py-6 sm:px-7 sm:py-8 lg:px-9 lg:py-9">
-      {/* HEADER */}
-
       <div className="mb-8 flex flex-col gap-5 border-b border-[#deded9] pb-7 dark:border-[#292929] sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-[9px] font-black uppercase tracking-[0.25em] text-gray-400">
@@ -66,8 +64,6 @@ function CartList() {
           Ready to checkout
         </div>
       </div>
-
-      {/* PRODUCTS */}
 
       <div className="space-y-6">
         {items.map((item) => (

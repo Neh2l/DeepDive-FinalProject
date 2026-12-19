@@ -16,16 +16,12 @@ const contactValidation = require("../validations/contact.validation");
 
 const validation = require("../middlewares/validation.middleware");
 
-// Public
-
 router.post(
   "/",
   contactValidation,
   validation,
   createContactMessage
 );
-
-// Admin only
 
 router.get(
   "/",

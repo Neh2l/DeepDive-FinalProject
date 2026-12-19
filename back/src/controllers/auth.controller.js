@@ -8,10 +8,6 @@ const generateToken = require("../utils/generateToken");
 
 const { sendEmail, sendResetEmail } = require("../utils/sendEmail");
 
-// ==========================================
-// REGISTER
-// ==========================================
-
 const register = async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -38,7 +34,6 @@ const register = async (req, res) => {
 
     const normalizedEmail = email.toLowerCase().trim();
 
-    // Check if user is already registered
     const existingUser = await User.findOne({
       email: normalizedEmail,
     });
@@ -49,12 +44,10 @@ const register = async (req, res) => {
       });
     }
 
-    // Remove any old pending registration for this email
     await PendingUser.deleteOne({
       email: normalizedEmail,
     });
 
-    // Generate verification code
     const verificationCode = Math.floor(
       100000 + Math.random() * 900000
     ).toString();
@@ -62,10 +55,8 @@ const register = async (req, res) => {
     const verificationCodeExpires =
       Date.now() + 10 * 60 * 1000;
 
-    // Hash password before storing it temporarily
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    // Store user temporarily in PendingUser
     const pendingUser = await PendingUser.create({
       name: name.trim(),
       email: normalizedEmail,
@@ -74,7 +65,6 @@ const register = async (req, res) => {
       verificationCodeExpires,
     });
 
-    // Send verification email
     try {
       await sendEmail({
         email: pendingUser.email,
@@ -99,7 +89,6 @@ const register = async (req, res) => {
     } catch (emailError) {
       console.error("Email sending error:", emailError);
 
-      // Remove pending user if email could not be sent
       await PendingUser.deleteOne({
         _id: pendingUser._id,
       });
@@ -122,10 +111,6 @@ const register = async (req, res) => {
     });
   }
 };
-// ==========================================
-// RESEND VERIFICATION CODE
-// ==========================================
-
 const resendVerificationCode = async (req, res) => {
   try {
     const { email } = req.body;
@@ -138,7 +123,6 @@ const resendVerificationCode = async (req, res) => {
 
     const normalizedEmail = email.toLowerCase().trim();
 
-    // Check if already registered
     const existingUser = await User.findOne({
       email: normalizedEmail,
     });
@@ -149,7 +133,6 @@ const resendVerificationCode = async (req, res) => {
       });
     }
 
-    // Find pending registration
     const pendingUser = await PendingUser.findOne({
       email: normalizedEmail,
     });
@@ -161,23 +144,19 @@ const resendVerificationCode = async (req, res) => {
       });
     }
 
-    // Generate a new verification code
     const verificationCode = Math.floor(
       100000 + Math.random() * 900000
     ).toString();
 
-    // New expiration: 10 minutes
     const verificationCodeExpires =
       Date.now() + 10 * 60 * 1000;
 
-    // Update pending user
     pendingUser.verificationCode = verificationCode;
     pendingUser.verificationCodeExpires =
       verificationCodeExpires;
 
     await pendingUser.save();
 
-    // Send new verification email
     try {
       await sendEmail({
         email: pendingUser.email,
@@ -231,10 +210,6 @@ const resendVerificationCode = async (req, res) => {
     });
   }
 };
-// ==========================================
-// VERIFY EMAIL
-// ==========================================
-
 const verifyEmail = async (req, res) => {
   try {
     const { email, code } = req.body;
@@ -247,7 +222,6 @@ const verifyEmail = async (req, res) => {
 
     const normalizedEmail = email.toLowerCase().trim();
 
-    // Find the temporary user
     const pendingUser = await PendingUser.findOne({
       email: normalizedEmail,
     });
@@ -258,7 +232,6 @@ const verifyEmail = async (req, res) => {
       });
     }
 
-    // Check verification code and expiration
     if (
       pendingUser.verificationCode !== code ||
       pendingUser.verificationCodeExpires < Date.now()
@@ -268,7 +241,6 @@ const verifyEmail = async (req, res) => {
       });
     }
 
-    // Create the REAL user only after successful verification
     const user = await User.create({
       name: pendingUser.name,
       email: pendingUser.email,
@@ -277,12 +249,10 @@ const verifyEmail = async (req, res) => {
       isVerified: true,
     });
 
-    // Delete temporary registration
     await PendingUser.deleteOne({
       _id: pendingUser._id,
     });
 
-    // Generate login token
     const token = generateToken(user);
 
     res.status(200).json({
@@ -305,10 +275,6 @@ const verifyEmail = async (req, res) => {
     });
   }
 };
-
-// ==========================================
-// LOGIN
-// ==========================================
 
 const login = async (req, res) => {
   try {
@@ -370,10 +336,6 @@ const login = async (req, res) => {
   }
 };
 
-// ==========================================
-// FORGOT PASSWORD
-// ==========================================
-
 const forgotPassword = async (req, res) => {
   try {
     const { email } = req.body;
@@ -390,7 +352,6 @@ const forgotPassword = async (req, res) => {
       email: normalizedEmail,
     });
 
-    // Don't reveal whether the email exists
     if (!user) {
       return res.status(200).json({
         message:
@@ -398,16 +359,13 @@ const forgotPassword = async (req, res) => {
       });
     }
 
-    // Generate random reset token
     const resetToken = crypto.randomBytes(32).toString("hex");
 
-    // Hash token before storing it in database
     const hashedResetToken = crypto
       .createHash("sha256")
       .update(resetToken)
       .digest("hex");
 
-    // Token expires after 15 minutes
     const resetPasswordExpires =
       Date.now() + 15 * 60 * 1000;
 
@@ -416,7 +374,6 @@ const forgotPassword = async (req, res) => {
 
     await user.save();
 
-    // Frontend URL
     const frontendUrl =
       process.env.FRONTEND_URL || "http://localhost:5174";
 
@@ -506,7 +463,6 @@ const forgotPassword = async (req, res) => {
     } catch (emailError) {
       console.error("RESET EMAIL ERROR:", emailError);
 
-      // Remove reset token if email failed
       user.resetPasswordToken = undefined;
       user.resetPasswordExpires = undefined;
 
@@ -529,10 +485,6 @@ const forgotPassword = async (req, res) => {
     });
   }
 };
-
-// ==========================================
-// RESET PASSWORD
-// ==========================================
 
 const resetPassword = async (req, res) => {
   try {
@@ -557,13 +509,11 @@ const resetPassword = async (req, res) => {
       });
     }
 
-    // Hash the token received from the URL
     const hashedResetToken = crypto
       .createHash("sha256")
       .update(token)
       .digest("hex");
 
-    // Find user with valid token
     const user = await User.findOne({
       resetPasswordToken: hashedResetToken,
       resetPasswordExpires: {
@@ -577,12 +527,10 @@ const resetPassword = async (req, res) => {
       });
     }
 
-    // Hash new password
     const hashedPassword = await bcrypt.hash(password, 10);
 
     user.password = hashedPassword;
 
-    // Make reset token unusable
     user.resetPasswordToken = undefined;
     user.resetPasswordExpires = undefined;
 
@@ -599,10 +547,6 @@ const resetPassword = async (req, res) => {
     });
   }
 };
-
-// ==========================================
-// EXPORTS
-// ==========================================
 
 module.exports = {
   register,

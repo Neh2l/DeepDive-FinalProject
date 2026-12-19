@@ -6,10 +6,6 @@ const User = require("../models/user.model");
 const Product = require("../models/productModel");
 
 
-/* =========================================================
-   VERIFY PAYMOB HMAC
-========================================================= */
-
 const verifyPaymobHmac = (obj, receivedHmac) => {
 
     const sourceData = obj.source_data || {};
@@ -68,10 +64,6 @@ const verifyPaymobHmac = (obj, receivedHmac) => {
 };
 
 
-/* =========================================================
-   CREATE PAYMENT INTENTION
-========================================================= */
-
 const createPaymentIntention = async (req, res) => {
 
     try {
@@ -82,10 +74,6 @@ const createPaymentIntention = async (req, res) => {
             billingData
         } = req.body;
 
-
-        /* =====================================================
-           VALIDATION
-        ===================================================== */
 
         if (!orderId) {
 
@@ -118,10 +106,6 @@ const createPaymentIntention = async (req, res) => {
         }
 
 
-        /* =====================================================
-           FIND ORDER
-        ===================================================== */
-
         const order = await Order.findOne({
 
             _id: orderId,
@@ -140,10 +124,6 @@ const createPaymentIntention = async (req, res) => {
         }
 
 
-        /* =====================================================
-           CHECK PAYMENT METHOD
-        ===================================================== */
-
         if (order.paymentMethod !== "Paymob") {
 
             return res.status(400).json({
@@ -156,10 +136,6 @@ const createPaymentIntention = async (req, res) => {
         }
 
 
-        /* =====================================================
-           CHECK PAYMENT STATUS
-        ===================================================== */
-
         if (order.paymentStatus === "Paid") {
 
             return res.status(400).json({
@@ -171,10 +147,6 @@ const createPaymentIntention = async (req, res) => {
 
         }
 
-
-        /* =====================================================
-           GET USER
-        ===================================================== */
 
         const user = await User.findById(
             req.user.id
@@ -192,10 +164,6 @@ const createPaymentIntention = async (req, res) => {
 
         }
 
-
-        /* =====================================================
-           CREATE PAYMOB ITEMS
-        ===================================================== */
 
         const paymobItems = items.map((item) => ({
 
@@ -220,10 +188,6 @@ const createPaymentIntention = async (req, res) => {
 
         }));
 
-
-        /* =====================================================
-           ADD DELIVERY FEE TO PAYMOB ITEMS
-        ===================================================== */
 
         const itemsTotal = paymobItems.reduce(
             (total, item) =>
@@ -261,19 +225,11 @@ const createPaymentIntention = async (req, res) => {
         }
 
 
-        /* =====================================================
-           CREATE PAYMENT INTENTION
-        ===================================================== */
-
         const response = await axios.post(
 
             "https://accept.paymob.com/v1/intention/",
 
             {
-
-                /* =================================================
-                   TOTAL AMOUNT
-                ================================================= */
 
                 amount:
                     orderTotalCents,
@@ -281,10 +237,6 @@ const createPaymentIntention = async (req, res) => {
 
                 currency: "EGP",
 
-
-                /* =================================================
-                   PAYMOB INTEGRATION ID
-                ================================================= */
 
                 payment_methods: [
 
@@ -295,16 +247,8 @@ const createPaymentIntention = async (req, res) => {
                 ],
 
 
-                /* =================================================
-                   ITEMS
-                ================================================= */
-
                 items: paymobItems,
 
-
-                /* =================================================
-                   BILLING DATA
-                ================================================= */
 
                 billing_data: {
 
@@ -353,19 +297,11 @@ const createPaymentIntention = async (req, res) => {
                 },
 
 
-                /* =================================================
-                   OUR INTERNAL ORDER ID
-                ================================================= */
-
                 special_reference:
                     String(order._id)
 
             },
 
-
-            /* =====================================================
-               HEADERS
-            ===================================================== */
 
             {
 
@@ -384,10 +320,6 @@ const createPaymentIntention = async (req, res) => {
         );
 
 
-        /* =====================================================
-           GET PAYMOB DATA
-        ===================================================== */
-
         const clientSecret =
             response.data.client_secret;
 
@@ -399,10 +331,6 @@ const createPaymentIntention = async (req, res) => {
         const intentionId =
             response.data.id;
 
-
-        /* =====================================================
-           CHECK RESPONSE
-        ===================================================== */
 
         if (!clientSecret) {
 
@@ -422,20 +350,12 @@ const createPaymentIntention = async (req, res) => {
         }
 
 
-        /* =====================================================
-           SAVE PAYMOB ORDER ID
-        ===================================================== */
-
         order.paymobOrderId =
             String(paymobOrderId);
 
 
         await order.save();
 
-
-        /* =====================================================
-           UNIFIED CHECKOUT URL
-        ===================================================== */
 
         const checkoutUrl =
             `https://accept.paymob.com/unifiedcheckout/?publicKey=${encodeURIComponent(
@@ -444,10 +364,6 @@ const createPaymentIntention = async (req, res) => {
                 clientSecret
             )}`;
 
-
-        /* =====================================================
-           RESPONSE
-        ===================================================== */
 
         return res.status(201).json({
 
@@ -494,10 +410,6 @@ const createPaymentIntention = async (req, res) => {
 };
 
 
-/* =========================================================
-   PAYMOB WEBHOOK
-========================================================= */
-
 const paymobWebhook = async (req, res) => {
 
     try {
@@ -506,10 +418,6 @@ const paymobWebhook = async (req, res) => {
             "PAYMOB WEBHOOK RECEIVED"
         );
 
-
-        /* =====================================================
-           GET PAYMOB CALLBACK DATA
-        ===================================================== */
 
         const { obj } = req.body;
 
@@ -532,10 +440,6 @@ const paymobWebhook = async (req, res) => {
 
         }
 
-
-        /* =====================================================
-           VERIFY HMAC
-        ===================================================== */
 
         const isValidHmac =
             verifyPaymobHmac(
@@ -565,10 +469,6 @@ const paymobWebhook = async (req, res) => {
         );
 
 
-        /* =====================================================
-           GET PAYMOB DATA
-        ===================================================== */
-
         const paymobOrderId =
             obj.order?.id;
 
@@ -594,10 +494,6 @@ const paymobWebhook = async (req, res) => {
 
         }
 
-
-        /* =====================================================
-           FIND OUR LOCAL ORDER
-        ===================================================== */
 
         const order = await Order.findOne({
 
@@ -627,36 +523,17 @@ const paymobWebhook = async (req, res) => {
         }
 
 
-        /* =====================================================
-           SAVE TRANSACTION ID
-        ===================================================== */
-
         order.paymobTransactionId =
             String(transactionId);
 
 
-        /* =====================================================
-           SUCCESSFUL PAYMENT
-        ===================================================== */
-
         if (success === true) {
-
-            /* -------------------------------------------------
-               IMPORTANT:
-
-               If webhook is received more than once,
-               do NOT decrease stock again.
-            ------------------------------------------------- */
 
             if (order.paymentStatus !== "Paid") {
 
                 order.paymentStatus =
                     "Paid";
 
-
-                /* =================================================
-                   DECREASE PRODUCT STOCK
-                ================================================= */
 
                 for (const item of order.items) {
 
@@ -703,15 +580,6 @@ const paymobWebhook = async (req, res) => {
 
                         );
 
-                        /*
-                         * We already know the payment
-                         * succeeded, so we don't mark
-                         * the payment as failed.
-                         *
-                         * We log the stock problem here
-                         * for handling separately.
-                         */
-
                     }
 
                 }
@@ -730,10 +598,6 @@ const paymobWebhook = async (req, res) => {
         }
 
 
-        /* =====================================================
-           FAILED PAYMENT
-        ===================================================== */
-
         else {
 
             order.paymentStatus =
@@ -751,16 +615,8 @@ const paymobWebhook = async (req, res) => {
         }
 
 
-        /* =====================================================
-           SAVE ORDER
-        ===================================================== */
-
         await order.save();
 
-
-        /* =====================================================
-           RESPONSE TO PAYMOB
-        ===================================================== */
 
         return res.status(200).json({
 
@@ -792,10 +648,6 @@ const paymobWebhook = async (req, res) => {
 
 };
 
-
-/* =========================================================
-   EXPORTS
-========================================================= */
 
 module.exports = {
 

@@ -12,14 +12,12 @@ exports.createContactMessage = async (req, res) => {
       });
     }
 
-    // Save message in MongoDB
     const newContact = await Contact.create({
       name,
       email,
       message,
     });
 
-    // Create Gmail transporter
     const transporter = nodemailer.createTransport({
       service: "gmail",
       auth: {
@@ -28,7 +26,6 @@ exports.createContactMessage = async (req, res) => {
       },
     });
 
-    // Send email to you
     await transporter.sendMail({
       from: `"Shoply Contact Form" <${process.env.EMAIL_USER}>`,
       to: process.env.CONTACT_EMAIL,

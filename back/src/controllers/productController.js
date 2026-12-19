@@ -90,18 +90,10 @@ exports.updateProduct = async (req, res) => {
       });
     }
 
-    /*
-    ========================================
-    UPDATE IMAGES
-    ========================================
-    */
-
     let images = product.images;
 
-    // لو المستخدم رفع صورة جديدة
     if (req.files && req.files.length > 0) {
 
-      // حذف الصور القديمة من Cloudinary
       if (product.images && product.images.length > 0) {
         for (const image of product.images) {
           await cloudinary.uploader.destroy(
@@ -110,18 +102,11 @@ exports.updateProduct = async (req, res) => {
         }
       }
 
-      // حفظ الصور الجديدة
       images = req.files.map((file) => ({
         url: file.path,
         public_id: file.filename,
       }));
     }
-
-    /*
-    ========================================
-    VALIDATE CATEGORY
-    ========================================
-    */
 
     if (req.body.category) {
       const category = await Category.findById(
@@ -135,12 +120,6 @@ exports.updateProduct = async (req, res) => {
         });
       }
     }
-
-    /*
-    ========================================
-    UPDATE PRODUCT DATA
-    ========================================
-    */
 
     product.title =
       req.body.title ?? product.title;

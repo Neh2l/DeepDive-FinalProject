@@ -37,7 +37,6 @@ function SplashScreen({ onFinish }) {
         animate-[splashFadeOut_0.7s_ease-in-out_2.3s_forwards]
       "
     >
-      {/* Soft ambient glow */}
       <div
         className="
           absolute left-1/2 top-1/2
@@ -49,10 +48,8 @@ function SplashScreen({ onFinish }) {
         "
       />
 
-      {/* Main Content */}
       <div className="relative z-10 flex flex-col items-center">
 
-        {/* Logo */}
         <div
           className="
             opacity-0
@@ -70,7 +67,6 @@ function SplashScreen({ onFinish }) {
           />
         </div>
 
-        {/* Brand Name */}
         <div
           className={`
             mt-5 overflow-hidden
@@ -94,7 +90,6 @@ function SplashScreen({ onFinish }) {
           </h1>
         </div>
 
-        {/* Accent Line */}
         <div
           className="
             mt-5
@@ -106,7 +101,6 @@ function SplashScreen({ onFinish }) {
           "
         />
 
-        {/* Tagline */}
         <p
           className={`
             mt-4
@@ -127,7 +121,6 @@ function SplashScreen({ onFinish }) {
         </p>
       </div>
 
-      {/* Bottom Loading Line */}
       <div className="absolute bottom-10 left-1/2 w-24 -translate-x-1/2">
         <div className="h-[1px] w-full overflow-hidden bg-white/10">
           <div

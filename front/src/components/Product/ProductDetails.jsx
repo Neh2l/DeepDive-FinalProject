@@ -40,8 +40,6 @@ function ProductDetails({ product }) {
     (item) => item._id === product._id
   );
 
-  // ================= DISCOUNT =================
-
   const discount = Math.round(
     product.discountPercentage || 0
   );
@@ -51,14 +49,10 @@ function ProductDetails({ product }) {
       ? product.price / (1 - discount / 100)
       : null;
 
-  // ================= LOGIN MODAL =================
-
   const openLoginModal = (action) => {
     setLoginAction(action);
     setShowLoginModal(true);
   };
-
-  // ================= QUANTITY =================
 
   const handleIncrease = () => {
     setQuantity((prev) =>
@@ -71,8 +65,6 @@ function ProductDetails({ product }) {
       prev > 1 ? prev - 1 : 1
     );
   };
-
-  // ================= ADD TO CART =================
 
   const handleAddToCart = () => {
     if (!isLoggedIn) {
@@ -90,8 +82,6 @@ function ProductDetails({ product }) {
     }
   };
 
-  // ================= WISHLIST =================
-
   const handleWishlist = () => {
     if (!isLoggedIn) {
       openLoginModal("wishlist");
@@ -105,21 +95,15 @@ function ProductDetails({ product }) {
     <>
       <div className="flex flex-col px-1 sm:px-2">
 
-        {/* CATEGORY */}
-
         <div>
           <span className="text-[9px] font-black uppercase tracking-[0.28em] text-gray-400">
             {product.category}
           </span>
         </div>
 
-        {/* TITLE */}
-
         <h1 className="mt-4 max-w-3xl text-3xl font-black leading-[1.05] tracking-[-0.045em] text-gray-950 dark:text-white sm:text-4xl lg:text-5xl">
           {product.title}
         </h1>
-
-        {/* RATING */}
 
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
 
@@ -155,13 +139,9 @@ function ProductDetails({ product }) {
           </span>
         </div>
 
-        {/* DESCRIPTION */}
-
         <p className="mt-7 max-w-2xl text-sm leading-7 text-gray-500 dark:text-gray-400 sm:text-[15px]">
           {product.description}
         </p>
-
-        {/* PRICE */}
 
         <div className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-2">
 
@@ -182,11 +162,7 @@ function ProductDetails({ product }) {
           )}
         </div>
 
-        {/* DIVIDER */}
-
         <div className="my-8 h-px bg-[#deded9] dark:bg-[#292929]" />
-
-        {/* QUANTITY */}
 
         <div>
           <div className="flex items-center justify-between gap-5">
@@ -226,8 +202,6 @@ function ProductDetails({ product }) {
 
           </div>
         </div>
-
-        {/* ACTION BUTTONS */}
 
         <div className="mt-7 flex flex-col gap-3 sm:flex-row">
 
@@ -271,8 +245,6 @@ function ProductDetails({ product }) {
           </button>
 
         </div>
-
-        {/* FEATURES */}
 
         <div className="mt-9 grid border-y border-[#deded9] dark:border-[#292929] sm:grid-cols-3">
 
@@ -323,8 +295,6 @@ function ProductDetails({ product }) {
 
         </div>
 
-        {/* PRODUCT INFO */}
-
         <div className="mt-8 border border-[#deded9] bg-white dark:border-[#292929] dark:bg-[#181818]">
 
           <div className="grid grid-cols-2 divide-x divide-[#deded9] dark:divide-[#292929]">
@@ -363,8 +333,6 @@ function ProductDetails({ product }) {
         </div>
 
       </div>
-
-      {/* LOGIN REQUIRED MODAL */}
 
       <LoginRequiredModal
         isOpen={showLoginModal}
